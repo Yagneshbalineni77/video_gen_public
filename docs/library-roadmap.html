@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dextora Concept-Renderer Library — Roadmap</title>
+<style>
+  :root{
+    --bg:#090d1a; --bg2:#0c1326; --card:#121a2e; --card2:#172038; --line:#26314a;
+    --ink:#eaf0f8; --mut:#93a0bd; --dim:#5f6d8a;
+    --lime:#d8f24e; --teal:#4ec3f7; --green:#7bd88f; --violet:#b892ff; --coral:#ff8a78;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:
+      radial-gradient(1100px 620px at 12% -8%, rgba(78,195,247,.10), transparent 60%),
+      radial-gradient(1000px 640px at 100% 8%, rgba(184,146,255,.10), transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.5; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px; margin:0 auto; padding:48px 28px 72px}
+  code,.mk{font-family:ui-monospace,SFMono-Regular,Menlo,"Cascadia Code",monospace}
+  .eyebrow{font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--lime); font-weight:700}
+  h1{font-size:clamp(30px,5vw,50px); line-height:1.03; letter-spacing:-.02em; font-weight:850; margin:.35em 0 .2em; text-wrap:balance}
+  .thesis{color:var(--mut); font-size:clamp(15px,2vw,18px); max-width:64ch}
+  .thesis b{color:var(--ink); font-weight:650}
+  .cov{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:30px 0 8px}
+  .covc{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px}
+  .covc .lab{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px}
+  .covc .nm{font-weight:700; font-size:14px; letter-spacing:.02em}
+  .covc .ct{font-variant-numeric:tabular-nums; color:var(--mut); font-size:13px}
+  .track{height:8px; border-radius:6px; background:#0b1224; overflow:hidden}
+  .fill{height:100%; border-radius:6px}
+  section{margin-top:44px}
+  .sh{display:flex; align-items:baseline; gap:12px; margin-bottom:6px}
+  .sh h2{font-size:22px; font-weight:800; letter-spacing:-.01em; margin:0}
+  .sh .sub{color:var(--dim); font-size:13px}
+  .rule{height:1px; background:linear-gradient(90deg,var(--line),transparent); margin:14px 0 22px}
+  .live{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  .panel{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 18px 20px}
+  .panel h3{margin:0 0 14px; font-size:13px; letter-spacing:.14em; text-transform:uppercase; display:flex; align-items:center; gap:8px}
+  .dot{width:9px; height:9px; border-radius:50%; display:inline-block; flex:none}
+  .chips{display:flex; flex-direction:column; gap:7px}
+  .chip{display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:9px; background:var(--card2); border:1px solid transparent}
+  .chip .mk{font-size:12px; color:var(--lime); font-weight:600; white-space:nowrap}
+  .chip .ds{font-size:12.5px; color:var(--mut); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .batches{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
+  .batch{border:1px solid var(--line); border-radius:16px; padding:18px 20px; background:linear-gradient(180deg,var(--card),var(--bg2))}
+  .batch.done{border-color:rgba(216,242,78,.35); background:linear-gradient(180deg,rgba(216,242,78,.05),var(--bg2))}
+  .batch .bh{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px}
+  .batch .bn{font-weight:800; font-size:15px}
+  .batch .why{font-size:12px; color:var(--dim)}
+  .rows{display:flex; flex-direction:column; gap:9px}
+  .row{display:flex; align-items:center; gap:10px}
+  .row .mk{font-size:12px; white-space:nowrap; min-width:112px}
+  .row .ds{font-size:13px; color:var(--ink)}
+  .badge{margin-left:auto; font-size:10px; border:1px solid var(--line); border-radius:20px; padding:2px 9px; white-space:nowrap; color:var(--dim)}
+  .badge.live{border-color:rgba(216,242,78,.4); color:var(--lime)}
+  .note{margin-top:40px; border-left:3px solid var(--lime); background:linear-gradient(90deg,rgba(216,242,78,.06),transparent); padding:16px 20px; border-radius:0 12px 12px 0}
+  .note b{color:var(--lime)}
+  footer{margin-top:36px; color:var(--dim); font-size:12.5px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px}
+  @media(max-width:760px){ .cov,.live,.batches{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Dextora Creator · Content Engine</div>
+    <h1>The Concept-Renderer Library</h1>
+    <p class="thesis">Every STEM concept has <b>one correct visual</b>. We render it deterministically — perfect, automatic, in English + Hinglish, at zero marginal cost. <b>Each renderer is built once and works forever, in every video.</b> Now spanning <b>Class 6 → 12</b> Physics · Chemistry · Maths — won concept by concept.</p>
+    <div class="cov">
+      <div class="covc"><div class="lab"><span class="nm" style="color:var(--teal)">Physics</span><span class="ct">14 live</span></div><div class="track"><div class="fill" style="width:64%; background:var(--teal)"></div></div></div>
+      <div class="covc"><div class="lab"><span class="nm" style="color:var(--green)">Chemistry</span><span class="ct">9 live</span></div><div class="track"><div class="fill" style="width:62%; background:var(--green)"></div></div></div>
+      <div class="covc"><div class="lab"><span class="nm" style="color:var(--violet)">Maths</span><span class="ct">9 live</span></div><div class="track"><div class="fill" style="width:58%; background:var(--violet)"></div></div></div>
+    </div>
+    <p class="thesis" style="margin-top:14px; font-size:14px">~<b>31 renderers live</b> (5 batches shipped) · targeting ~<b>40</b> to blanket Class 6–12 core. Bars ≈ syllabus coverage.</p>
+  </header>
+
+  <section>
+    <div class="sh"><h2>Live now</h2><span class="sub">deterministic · correct every time · auto-routed by the Gemini-Pro Visual Director</span></div>
+    <div class="rule"></div>
+    <div class="live">
+      <div class="panel">
+        <h3><span class="dot" style="background:var(--teal)"></span>Physics</h3>
+        <div class="chips">
+          <div class="chip"><span class="mk">{{optics}}</span><span class="ds">lens ray diagram</span></div>
+          <div class="chip"><span class="mk">{{mirror}}</span><span class="ds">mirror ray diagram</span></div>
+          <div class="chip"><span class="mk">{{prism}}</span><span class="ds">dispersion / spectrum</span></div>
+          <div class="chip"><span class="mk">{{field}}</span><span class="ds">dipole field lines</span></div>
+          <div class="chip"><span class="mk">{{circuit}}</span><span class="ds">circuit schematic</span></div>
+          <div class="chip"><span class="mk">{{fbd}}</span><span class="ds">free-body diagram</span></div>
+          <div class="chip"><span class="mk">{{vector}}</span><span class="ds">vector addition</span></div>
+          <div class="chip"><span class="mk">{{projectile}}</span><span class="ds">projectile motion</span></div>
+          <div class="chip"><span class="mk">{{wave}}</span><span class="ds">wave / oscillation</span></div>
+          <div class="chip"><span class="mk">{{stressstrain}}</span><span class="ds">+ shear · bulk · stretch · spring</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3><span class="dot" style="background:var(--green)"></span>Chemistry</h3>
+        <div class="chips">
+          <div class="chip"><span class="mk">{{rxn}}</span><span class="ds">balanced reactions</span></div>
+          <div class="chip"><span class="mk">{{mol}}</span><span class="ds">molecule structures</span></div>
+          <div class="chip"><span class="mk">{{mol3d}}</span><span class="ds">3D rotating molecule</span></div>
+          <div class="chip"><span class="mk">{{ptable}}</span><span class="ds">periodic table (118)</span></div>
+          <div class="chip"><span class="mk">{{bohr}}</span><span class="ds">Bohr atom + shells</span></div>
+          <div class="chip"><span class="mk">{{orbital}}</span><span class="ds">s &amp; p orbital shapes</span></div>
+          <div class="chip"><span class="mk">{{titration}}</span><span class="ds">titration / pH curve</span></div>
+          <div class="chip"><span class="mk">{{phscale}}</span><span class="ds">pH scale + substances</span></div>
+          <div class="chip"><span class="mk">{{states}}</span><span class="ds">states of matter</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3><span class="dot" style="background:var(--violet)"></span>Maths</h3>
+        <div class="chips">
+          <div class="chip"><span class="mk">{{graph}}</span><span class="ds">function graphs</span></div>
+          <div class="chip"><span class="mk">{{conic}}</span><span class="ds">conic sections</span></div>
+          <div class="chip"><span class="mk">{{derivative}}</span><span class="ds">derivative = tangent</span></div>
+          <div class="chip"><span class="mk">{{unitcircle}}</span><span class="ds">unit circle → sine</span></div>
+          <div class="chip"><span class="mk">{{trigratios}}</span><span class="ds">SOH-CAH-TOA</span></div>
+          <div class="chip"><span class="mk">{{geo}}</span><span class="ds">triangle geometry</span></div>
+          <div class="chip"><span class="mk">{{similar}}</span><span class="ds">similar triangles</span></div>
+          <div class="chip"><span class="mk">{{sigfig}}</span><span class="ds">significant figures</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Batches</h2><span class="sub">shipped ✓ and what's left to blanket 6–12</span></div>
+    <div class="rule"></div>
+    <div class="batches">
+      <div class="batch done"><div class="bh"><span class="bn">B1 &nbsp;<span style="color:var(--lime)">✓</span></span><span class="why">live</span></div><div class="rows">
+        <div class="row"><span class="mk" style="color:var(--teal)">{{optics}}</span><span class="ds">lens ray diagram</span><span class="badge live">live</span></div>
+        <div class="row"><span class="mk" style="color:var(--green)">{{bohr}}</span><span class="ds">Bohr atom</span><span class="badge live">live</span></div>
+        <div class="row"><span class="mk" style="color:var(--violet)">{{unitcircle}}</span><span class="ds">unit circle → sine</span><span class="badge live">live</span></div>
+      </div></div>
+      <div class="batch done"><div class="bh"><span class="bn">B2 &nbsp;<span style="color:var(--lime)">✓</span></span><span class="why">live</span></div><div class="rows">
+        <div class="row"><span class="mk" style="color:var(--teal)">{{vector}}</span><span class="ds">vector addition</span><span class="badge live">live</span></div>
+        <div class="row"><span class="mk" style="color:var(--violet)">{{derivative}}</span><span class="ds">tangent slope</span><span class="badge live">live</span></div>
+        <div class="row"><span class="mk" style="color:var(--green)">{{titration}}</span><span class="ds">pH curve</span><span class="badge live">live</span></div>
+      </div></div>
+      <div class="batch done"><div class="bh"><span class="bn">B3 &nbsp;<span style="color:var(--lime)">✓</span></span><span class="why">live</span></div><div class="rows">
+        <div class="row"><span class="mk" style="color:var(--teal)">{{field}}</span><span class="ds">dipole field</span><span class="badge live">live</span></div>
+        <div class="row"><span class="mk" style="color:var(--violet)">{{conic}}</span><span class="ds">conic sections</span><span class="badge live">live</span></div>
+        <div class="row"><span class="mk" style="color:var(--green)">{{orbital}}</span><span class="ds">s/p orbitals</span><span class="badge live">live</span></div>
+      </div></div>
+      <div class="batch done"><div class="bh"><span class="bn">B4 &nbsp;<span style="color:var(--lime)">✓</span> <span style="color:var(--dim);font-weight:600">Class 10</span></span><span class="why">live</span></div><div class="rows">
+        <div class="row"><span class="mk" style="color:var(--teal)">{{mirror}}</span><span class="ds">mirror rays</span><span class="badge live">live</span></div>
+        <div class="row"><span class="mk" style="color:var(--green)">{{phscale}}</span><span class="ds">pH scale</span><span class="badge live">live</span></div>
+        <div class="row"><span class="mk" style="color:var(--violet)">{{trigratios}}</span><span class="ds">SOH-CAH-TOA</span><span class="badge live">live</span></div>
+      </div></div>
+      <div class="batch done"><div class="bh"><span class="bn">B5 &nbsp;<span style="color:var(--lime)">✓</span></span><span class="why">live</span></div><div class="rows">
+        <div class="row"><span class="mk" style="color:var(--teal)">{{prism}}</span><span class="ds">dispersion</span><span class="badge live">live</span></div>
+        <div class="row"><span class="mk" style="color:var(--green)">{{states}}</span><span class="ds">states of matter</span><span class="badge live">live</span></div>
+        <div class="row"><span class="mk" style="color:var(--violet)">{{similar}}</span><span class="ds">similar triangles</span><span class="badge live">live</span></div>
+      </div></div>
+      <div class="batch"><div class="bh"><span class="bn">B6 <span style="color:var(--dim);font-weight:600">next</span></span><span class="why">to build</span></div><div class="rows">
+        <div class="row"><span class="mk" style="color:var(--teal)">{{magnet}}</span><span class="ds">bar-magnet field</span><span class="badge">planned</span></div>
+        <div class="row"><span class="mk" style="color:var(--green)">{{reactiontypes}}</span><span class="ds">combination/displacement</span><span class="badge">planned</span></div>
+        <div class="row"><span class="mk" style="color:var(--violet)">{{mensuration}}</span><span class="ds">area / volume</span><span class="badge">planned</span></div>
+      </div></div>
+    </div>
+    <div class="note" style="margin-top:16px"><b>B7 (final):</b> <span class="mk">{{gravity}}</span> free fall · <span class="mk">{{energy}}</span> KE/PE · <span class="mk">{{reactivity}}</span> metal series · <span class="mk">{{stats}}</span> bar/histogram · <span class="mk">{{probability}}</span>. <span style="color:var(--mut)">Then 6–12 Phy/Chem/Maths is blanketed.</span></div>
+  </section>
+
+  <div class="note"><b>Why this wins.</b> BYJU's hand-animated every video — slow, costly, one language. We render the <b>canonical</b> visual instantly, correctly, in EN + Hinglish, for <b>every</b> video. Veo is the garnish; flat text cards are capped at 2. The deterministic library is the spine — and it only grows.</div>
+
+  <footer>
+    <span>Dextora Video Engine · build 2026-07-13.9 · branch <code>video_gen_V2</code></span>
+    <span>~31 live → ~40 target · batches 1–5 shipped · updated 2026-07-13</span>
+  </footer>
+</div>
+</body>
+</html>

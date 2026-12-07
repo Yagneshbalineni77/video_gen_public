@@ -1,0 +1,215 @@
+{
+  "info": {
+    "name": "Dextora Video Engine — Portal API (/api/v1)",
+    "description": "Integration API for the video engine. Submit a script, poll until done, download the MP4. Auth = X-API-Key (set it in the collection variables). Typical flow: 1 Generate -> 2 Poll videos (until status=done) -> 3 Download file -> (optional) 6 Log for timing -> 10 Purge to free our disk.\n\nSet the collection variables first (Variables tab):\n- base_url : https://videogen.dextora.org\n- api_key  : the PORTAL_API_KEY you were given\n- script_id: any integer YOU pick to key this video by (e.g. 9001)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      { "key": "key", "value": "X-API-Key", "type": "string" },
+      { "key": "value", "value": "{{api_key}}", "type": "string" },
+      { "key": "in", "value": "header", "type": "string" }
+    ]
+  },
+  "variable": [
+    { "key": "base_url", "value": "https://videogen.dextora.org" },
+    { "key": "api_key", "value": "PASTE_YOUR_PORTAL_API_KEY_HERE" },
+    { "key": "script_id", "value": "9001" }
+  ],
+  "item": [
+    {
+      "name": "0. Health / which code is live",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{base_url}}/api/version", "host": ["{{base_url}}"], "path": ["api", "version"] },
+        "description": "Sanity check the server is up and see the live code_sha + key settings."
+      }
+    },
+    {
+      "name": "1. Generate — submit a script",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('accepted (queued or already)', function () {",
+              "  pm.expect(pm.response.code).to.be.oneOf([200]);",
+              "});",
+              "var j = pm.response.json();",
+              "console.log('status:', j.status, '| id:', j.id, '| bilingual:', j.bilingual);",
+              "// keep testing the same id downstream",
+              "if (j.id) pm.collectionVariables.set('script_id', j.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": {{script_id}},\n  \"title\": \"How mRNA vaccines work\",\n  \"audio_script\": \"Your cells are protein factories. An mRNA vaccine hands them a single blueprint: the spike protein of the virus. The cell reads it, builds a harmless copy, and your immune system learns to recognise it. When the real virus arrives, your body already knows the shape and shuts it down.\",\n  \"subject\": \"biology\",\n  \"visual_directions\": \"clean cinematic cell interior, ribosome reading mRNA, spike protein forming\",\n  \"language\": \"English\",\n  \"bilingual\": true,\n  \"duration_seconds\": 45\n}"
+        },
+        "url": { "raw": "{{base_url}}/api/v1/generate", "host": ["{{base_url}}"], "path": ["api", "v1", "generate"] },
+        "description": "Submit a narration script. Idempotent: re-sending an id that is done or in-progress returns the current state, it does NOT restart. Returns { id, status: 'queued', bilingual }."
+      }
+    },
+    {
+      "name": "2. Poll — status + URLs (repeat until done)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "var j = pm.response.json();",
+              "var v = (j.videos || j)[0] || j;",
+              "console.log('status:', v.status);",
+              "if (v.status === 'done') console.log('video_url:', v.video_url);",
+              "pm.test('has a status', function () { pm.expect(v).to.have.property('status'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/videos?ids={{script_id}}",
+          "host": ["{{base_url}}"], "path": ["api", "v1", "videos"],
+          "query": [ { "key": "ids", "value": "{{script_id}}" } ]
+        },
+        "description": "Poll this every ~15-30s. Truth = status == 'done' AND video_url set. When done you also get audio_url, thumbnail_url, and video_hinglish_url / audio_hinglish_url if bilingual. Ignore any percent bar."
+      }
+    },
+    {
+      "name": "3. Download — the MP4 (English)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/videos/{{script_id}}/file?key={{api_key}}",
+          "host": ["{{base_url}}"], "path": ["api", "v1", "videos", "{{script_id}}", "file"],
+          "query": [ { "key": "key", "value": "{{api_key}}" } ]
+        },
+        "description": "Streams the finished MP4. In Postman use Send and Download to save it. ?key= lets it work in a browser <video> tag too."
+      }
+    },
+    {
+      "name": "3b. Download — the MP4 (Hinglish)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/videos/{{script_id}}/file?lang=hi&key={{api_key}}",
+          "host": ["{{base_url}}"], "path": ["api", "v1", "videos", "{{script_id}}", "file"],
+          "query": [ { "key": "lang", "value": "hi" }, { "key": "key", "value": "{{api_key}}" } ]
+        },
+        "description": "The Hinglish track (only exists if the video was generated with bilingual=true)."
+      }
+    },
+    {
+      "name": "4. Download — narration MP3",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/videos/{{script_id}}/audio?key={{api_key}}",
+          "host": ["{{base_url}}"], "path": ["api", "v1", "videos", "{{script_id}}", "audio"],
+          "query": [ { "key": "key", "value": "{{api_key}}" } ]
+        },
+        "description": "Just the narration audio. Add &lang=hi for the Hinglish track."
+      }
+    },
+    {
+      "name": "5. Download — thumbnail JPG",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/videos/{{script_id}}/thumbnail?key={{api_key}}",
+          "host": ["{{base_url}}"], "path": ["api", "v1", "videos", "{{script_id}}", "thumbnail"],
+          "query": [ { "key": "key", "value": "{{api_key}}" } ]
+        },
+        "description": "The cover image for the video."
+      }
+    },
+    {
+      "name": "6. Log — render timeline (WHERE the time went)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/videos/{{script_id}}/log",
+          "host": ["{{base_url}}"], "path": ["api", "v1", "videos", "{{script_id}}", "log"]
+        },
+        "description": "The full render log. The top shows queue wait + the routing decision, then a per-stage timeline. Search the response for the character U+23F1 or '[STAGE]' to see: ingest / assets:tts / assets:visuals (the Veo clips, ~95%) / editor / TOTAL. This is how you diagnose a slow render."
+      }
+    },
+    {
+      "name": "7. Regenerate — re-render from the stored script",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/videos/{{script_id}}/regenerate",
+          "host": ["{{base_url}}"], "path": ["api", "v1", "videos", "{{script_id}}", "regenerate"]
+        },
+        "description": "Force a fresh render of an existing id WITHOUT re-sending the script body. Add ?bilingual=false for a single English track. 404 if no script was ever stored for that id."
+      }
+    },
+    {
+      "name": "8. Recover — restore a finished video (no re-render)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/videos/{{script_id}}/recover",
+          "host": ["{{base_url}}"], "path": ["api", "v1", "videos", "{{script_id}}", "recover"]
+        },
+        "description": "If a row's 'done' status was lost but the MP4 is still on disk, this re-points the row to the file. 404 if no finished file is found."
+      }
+    },
+    {
+      "name": "9. Cancel — stop an in-flight render",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/videos/{{script_id}}",
+          "host": ["{{base_url}}"], "path": ["api", "v1", "videos", "{{script_id}}"]
+        },
+        "description": "Cancels a running render (marks it cancelled; keeps the DB row). To also delete the files, use Purge below."
+      }
+    },
+    {
+      "name": "10. Purge — hard-delete (this is your ACK)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/videos/{{script_id}}?purge=true",
+          "host": ["{{base_url}}"], "path": ["api", "v1", "videos", "{{script_id}}"],
+          "query": [ { "key": "purge", "value": "true" } ]
+        },
+        "description": "Hard-delete: removes the DB row AND the files, freeing the id. In the webhook (push) integration, YOU call this after you have downloaded and stored the video — it is your 'got it' signal for us to delete our copy."
+      }
+    },
+    {
+      "name": "11. Bridge run — batch-pull a whole chapter",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"class_id\": 11,\n  \"subject_id\": 49,\n  \"chapter_id\": 509\n}"
+        },
+        "url": { "raw": "{{base_url}}/api/v1/bridge/run", "host": ["{{base_url}}"], "path": ["api", "v1", "bridge", "run"] },
+        "description": "Pulls authored scripts for a {class_id, subject_id, chapter_id} from the portal and renders them all. Optional / advanced."
+      }
+    }
+  ]
+}

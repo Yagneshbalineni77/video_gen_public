@@ -1,0 +1,6 @@
+# Avatar microservice — HTTP layer only. The heavy ML deps (torch, xformers,
+# diffusers, etc.) come from InfiniteTalk's own requirements.txt, installed into
+# the model venv by setup.sh. Keep this list tiny so the service layer is trivial.
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9

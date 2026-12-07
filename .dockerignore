@@ -1,0 +1,39 @@
+# ── Git / CI metadata ─────────────────────────────────────────────────────────
+.git
+.gitignore
+.github
+
+# ── Secrets / credentials ─────────────────────────────────────────────────────
+# Supplied at runtime via environment variables.
+.env
+.env.*
+credentials/
+
+# ── Node / Bun dependencies ──────────────────────────────────────────────────
+node_modules
+**/node_modules
+hyperframes/node_modules
+hyperframes/.bun
+
+# ── Python cache / virtual environments ──────────────────────────────────────
+__pycache__
+**/__pycache__
+*.pyc
+**/*.pyc
+.venv/
+venv/
+
+# ── Generated / runtime data ──────────────────────────────────────────────────
+# Persisted through Docker volumes instead.
+output/
+
+# ── Local caches / logs ───────────────────────────────────────────────────────
+.cache/
+*.log
+
+# ── Editor / local tooling ────────────────────────────────────────────────────
+.vscode/
+.claude/
+whiteboard-animator/
+
+# the Whisper model is re-cached inside the image during build

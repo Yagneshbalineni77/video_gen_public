@@ -1,0 +1,49 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Baloo2;src:url(fonts/Baloo2.ttf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0d1430;font-family:Baloo2,sans-serif}
+svg{display:block;position:absolute;left:0;top:0}
+.ovl{position:absolute;left:0;width:1080px;pointer-events:none;opacity:0}
+#title{top:250px;text-align:center}
+#brand{display:inline-block;padding:10px 34px 4px;border-radius:40px;background:#fff4dc;color:#8f2a2f;font-size:44px;font-weight:800;
+  box-shadow:0 6px 0 #c9952a}
+#titleText{margin:26px 60px 0;font-size:104px;line-height:1.12;font-weight:800;color:#fff6d8;
+  text-shadow:0 6px 0 #8f2a2f,0 10px 30px rgba(0,0,0,.55);-webkit-text-stroke:3px #5e1a22;paint-order:stroke fill}
+#cap{top:300px;text-align:center}
+#capText{display:inline-block;max-width:900px;padding:14px 34px 8px;border-radius:30px;background:rgba(20,12,8,.62);color:#fff;
+  font-size:58px;line-height:1.28;font-weight:700;text-shadow:0 3px 8px rgba(0,0,0,.4)}
+#moral{top:280px;text-align:center}
+#moralBox{display:inline-block;max-width:880px;padding:26px 44px 18px;border-radius:36px;background:#fff4dc;border:6px solid #c9952a;
+  box-shadow:0 14px 40px rgba(0,0,0,.45)}
+#moralHead{font-size:46px;font-weight:800;color:#8f2a2f;letter-spacing:0}
+#moralText{font-size:62px;line-height:1.25;font-weight:800;color:#3a2010}
+#endcard{top:0;height:1920px;background:radial-gradient(ellipse at 50% 50%,rgba(40,22,30,.93),rgba(12,8,22,.97));display:flex;flex-direction:column;align-items:center;justify-content:center}
+#endBrand{font-size:110px;font-weight:800;color:#fff6d8;text-shadow:0 6px 0 #8f2a2f;-webkit-text-stroke:3px #5e1a22;paint-order:stroke fill}
+#endSub{margin-top:20px;font-size:56px;font-weight:700;color:#ffe0a0}
+#follow{margin-top:44px;padding:14px 50px 8px;border-radius:50px;background:#e8435a;color:#fff;font-size:54px;font-weight:800}
+#glow{position:absolute;inset:0;background:radial-gradient(circle at 30% 70%,#ffe2a0 0%,#ffb050 40%,rgba(255,140,40,0) 80%);opacity:0;mix-blend-mode:screen}
+#grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:multiply}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 55%,rgba(0,0,0,.42) 100%)}
+</style></head>
+<body>
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"><defs></defs></svg>
+<div id="glow"></div>
+<canvas id="grain" width="540" height="960" style="width:1080px;height:1920px"></canvas>
+<div id="vig"></div>
+<div id="title" class="ovl"><div id="brand">दादी की कहानी</div><div id="titleText"></div></div>
+<div id="cap" class="ovl"><span id="capText"></span></div>
+<div id="moral" class="ovl"><div id="moralBox"><div id="moralHead">सीख</div><div id="moralText"></div></div></div>
+<div id="endcard" class="ovl"><div id="endBrand">दादी की कहानी</div><div id="endSub">रोज़ एक नई कहानी</div><div id="follow">Follow करें</div></div>
+<script src="core.js"></script>
+<script src="chars.js"></script>
+<script src="bgs.js"></script>
+<script src="runtime.js"></script>
+<script>
+(() => { const c = document.getElementById("grain"), x = c.getContext("2d"), im = x.createImageData(540, 960);
+  let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < im.data.length; i += 4) { const v = 90 + r() * 165; im.data[i] = v; im.data[i + 1] = v * .95; im.data[i + 2] = v * .88; im.data[i + 3] = 255; }
+  x.putImageData(im, 0, 0); })();
+window.READY = document.fonts.ready.then(() => { if (window.STORY) frame(0); return true; });
+</script>
+</body></html>

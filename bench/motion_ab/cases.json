@@ -1,0 +1,92 @@
+[
+ {
+  "id": "duck_in_1",
+  "image": "duck_in_1.jpg",
+  "width": 768,
+  "height": 1344,
+  "seconds": 5.0,
+  "prompt": "Locked-off static camera. The cartoon duck bounces happily in the armchair, points at its own beak with one wing again and again, opens and closes its beak as if talking excitedly, wiggles its tail feathers. The room and the wall sign stay perfectly still.",
+  "tests": "cartoon character in a real clinic, sign text must stay readable"
+ },
+ {
+  "id": "smog_girl_2",
+  "image": "smog_girl_2.jpg",
+  "width": 768,
+  "height": 1344,
+  "seconds": 5.0,
+  "prompt": "Locked-off static camera. Grey smog swirls around her. Deadpan, she takes a breath, purses her lips and blows hard at the smog: the grey smog bursts away from her face and turns into thousands of sparkling clear water droplets that fly toward the camera, catching golden light.",
+  "tests": "photoreal woman, face and breath, particles"
+ },
+ {
+  "id": "tiffin_1",
+  "image": "tiffin_1.jpg",
+  "width": 768,
+  "height": 1344,
+  "seconds": 5.0,
+  "prompt": "She quickly closes a steel tiffin box and stacks it on another, busy, caring; steam rises from a pot.",
+  "tests": "photoreal older woman, hands and objects"
+ },
+ {
+  "id": "jasmine_1",
+  "image": "jasmine_1.jpg",
+  "width": 768,
+  "height": 1344,
+  "seconds": 5.0,
+  "prompt": "She walks slowly through the jasmine garden toward the camera, laughing freely and naturally, petals drifting, soft golden light.",
+  "tests": "photoreal woman walking and laughing (hard: face + walk)"
+ },
+ {
+  "id": "clock_frozen_2",
+  "image": "clock_frozen_2.jpg",
+  "width": 768,
+  "height": 1344,
+  "seconds": 5.0,
+  "prompt": "Time is frozen: the pigeons hang perfectly motionless in mid-air, wings spread, not moving at all. Only the golden mist drifts very slowly and the camera pushes in very slightly.",
+  "tests": "architecture + many birds"
+ },
+ {
+  "id": "paper_face_1",
+  "image": "paper_face_1.jpg",
+  "width": 768,
+  "height": 1344,
+  "seconds": 5.0,
+  "prompt": "Stop-motion: the dull grey-beige top paper layers peel back and curl away one by one, revealing the smooth, warmly glowing paper layer underneath; paper rustles; the face glows.",
+  "tests": "paper-craft stop motion"
+ },
+ {
+  "id": "golden_door_1",
+  "image": "golden_door_1.jpg",
+  "width": 768,
+  "height": 1344,
+  "seconds": 5.0,
+  "prompt": "The two golden door leaves swing slowly open toward the camera, warm white light floods out through the doorway, rose petals float out on the light, the camera pushes gently forward.",
+  "tests": "architecture, doors opening, petals"
+ },
+ {
+  "id": "seoul_street_1",
+  "image": "seoul_street_1.jpg",
+  "width": 768,
+  "height": 1344,
+  "seconds": 5.0,
+  "prompt": "Cherry blossom petals drift slowly through the air, the camera glides gently forward.",
+  "tests": "street, blossoms, neon, camera move"
+ },
+ {
+  "id": "skin_barrier_1",
+  "image": "skin_barrier_1.jpg",
+  "width": 768,
+  "height": 1344,
+  "seconds": 5.0,
+  "prompt": "Serum drops keep landing and piling up in layers on the skin-cell wall; red irritation glows and spreads under them; slow camera push.",
+  "tests": "3D macro medical visualisation"
+ },
+ {
+  "id": "price_tag_1",
+  "image": "price_tag_1.jpg",
+  "width": 768,
+  "height": 1344,
+  "seconds": 5.0,
+  "prompt": "The price tag sways gently on its string, the spotlight glints across the bottle, slow orbit.",
+  "tests": "product shot, small object physics"
+ }
+]

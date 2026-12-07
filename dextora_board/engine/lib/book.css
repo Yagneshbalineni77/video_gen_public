@@ -1,0 +1,11 @@
+/* Dextora Board look: open fonts bundled with the engine (OFL, see ../fonts), so a render looks the same on any box. */
+@font-face { font-family: "Lexend"; src: url(../fonts/Lexend.ttf) format("truetype"); font-weight: 100 900; }
+@font-face { font-family: "STIX Two Text"; src: url(../fonts/STIXTwoText.ttf) format("truetype"); font-weight: 400 700; }
+@font-face { font-family: "STIX Two Text"; src: url(../fonts/STIXTwoText-Italic.ttf) format("truetype");
+             font-weight: 400 700; font-style: italic; }
+:root { --math-font: "STIX Two Text"; }
+/* Captions: larger and higher contrast for a phone screen. */
+:root .caption { font-size: 34px; bottom: 64px; max-width: 1400px; background: rgba(8, 13, 11, .88); }
+/* Brand mark, top right of every frame. */
+#frame::after { content: "Dextora"; position: absolute; right: 30px; top: 22px; font: 600 24px/1 "Lexend", sans-serif;
+                color: rgba(236, 232, 220, .55); letter-spacing: .02em; pointer-events: none; }

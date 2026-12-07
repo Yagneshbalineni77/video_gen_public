@@ -1,0 +1,6 @@
+{
+  "teacher_f": {"file": "teacher_f.png", "name": "Ananya", "gender": "female", "voices": ["Aoede", "Kore", "Leda", "Zephyr"],
+                "note": "AI-generated presenter (fictional person)"},
+  "teacher_m": {"file": "teacher_m.png", "name": "Rohan", "gender": "male", "voices": ["Charon", "Puck", "Fenrir", "Orus"],
+                "note": "AI-generated presenter (fictional person)"}
+}

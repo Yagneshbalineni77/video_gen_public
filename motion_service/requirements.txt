@@ -1,0 +1,5 @@
+# Motion microservice — HTTP layer only. torch / ltx-core / ltx-pipelines come from the LTX-2
+# repo's own `uv sync` (setup.sh); these are installed into that same venv.
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9

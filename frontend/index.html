@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dextora Creator</title>
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎬%3C/text%3E%3C/svg%3E" />
+  <style>
+    /* ── Dextora Creator — studio design system ───────────────────────────────
+     Ink-and-signal palette: warm-charcoal canvas, off-white type, one confident
+     electric accent + a lime energy pop. Film-grain texture, editorial type,
+     tactile micro-interactions. Built to look like a real creative tool. */
+    :root {
+      --ink: #0b0b0e;
+      --ink2: #101014;
+      --panel: #141419;
+      --panel2: #16161d;
+      --line: rgba(255, 255, 255, .08);
+      --line2: rgba(255, 255, 255, .13);
+      --text: #f4f3ef;
+      --muted: #9b9aa7;
+      --faint: #605f6e;
+      --acc: #7b61ff;
+      --acc2: #a78bff;
+      --lime: #d8f24e;
+      --cyan: #54d6ff;
+      --glow: rgba(123, 97, 255, .45);
+      --grad: linear-gradient(135deg, #7b61ff 0%, #9a6cff 100%);
+      --ok: #56e08a;
+      --err: #ff6b81;
+      --amber: #ffb24c;
+      --r: 18px;
+      --r2: 12px;
+      /* back-compat aliases for inline references in the React markup */
+      --border: var(--line);
+      --accent: var(--acc);
+      --accent3: var(--cyan);
+      --bg: var(--ink);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    ::selection {
+      background: rgba(216, 242, 78, .28);
+      color: #fff
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: 'Inter', 'Helvetica Neue', system-ui, sans-serif;
+      background: var(--ink);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* atmosphere: two soft light wells + a fine film grain so it isn't a flat gradient */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background: radial-gradient(900px 540px at 88% -12%, rgba(123, 97, 255, .16), transparent 60%),
+        radial-gradient(760px 520px at -8% 108%, rgba(84, 214, 255, .10), transparent 55%);
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .04;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 34px 24px 100px;
+      position: relative
+    }
+
+    /* brand */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--grad);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      box-shadow: 0 10px 30px var(--glow), inset 0 1px 0 rgba(255, 255, 255, .25);
+      position: relative
+    }
+
+    .logo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, .18)
+    }
+
+    .brand h1 {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -.02em
+    }
+
+    .brand .tag {
+      color: var(--faint);
+      font-size: 12px;
+      font-weight: 500;
+      margin-top: 1px
+    }
+
+    /* tabs — segmented control */
+    .tabs {
+      display: inline-flex;
+      gap: 3px;
+      margin: 28px 0 24px;
+      background: var(--ink2);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 4px
+    }
+
+    .tab {
+      padding: 9px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: transform .12s, background .18s, color .18s;
+      font-family: inherit
+    }
+
+    .tab:hover {
+      color: var(--text)
+    }
+
+    .tab.on {
+      background: var(--grad);
+      color: #fff;
+      box-shadow: 0 6px 18px var(--glow)
+    }
+
+    .tab:active {
+      transform: scale(.97)
+    }
+
+    /* hero */
+    .hero {
+      margin-bottom: 24px;
+      animation: rise .5s cubic-bezier(.2, .7, .2, 1) both
+    }
+
+    .hero h2 {
+      font-size: clamp(30px, 4.4vw, 46px);
+      font-weight: 850;
+      letter-spacing: -.04em;
+      line-height: 1.02;
+      color: var(--text)
+    }
+
+    .hero h2 .g {
+      background: linear-gradient(120deg, var(--acc2), var(--cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-top: 12px;
+      max-width: 600px;
+      line-height: 1.65
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(14px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    /* card */
+    .card {
+      background: linear-gradient(180deg, var(--panel), var(--panel2));
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 24px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .04);
+      animation: rise .55s cubic-bezier(.2, .7, .2, 1) both
+    }
+
+    .label {
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--faint);
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .label::before {
+      content: '';
+      width: 14px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--lime)
+    }
+
+    textarea,
+    .authin {
+      width: 100%;
+      background: var(--ink2);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 1.55;
+      padding: 15px 17px;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s
+    }
+
+    textarea {
+      resize: vertical
+    }
+
+    textarea::placeholder,
+    .authin::placeholder {
+      color: var(--faint)
+    }
+
+    textarea:focus,
+    .authin:focus {
+      border-color: rgba(123, 97, 255, .7);
+      box-shadow: 0 0 0 4px rgba(123, 97, 255, .14)
+    }
+
+    /* style gallery */
+    .styles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+      margin-top: 6px
+    }
+
+    .style {
+      position: relative;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: var(--ink2);
+      border-radius: 14px;
+      padding: 15px 14px;
+      transition: transform .14s cubic-bezier(.2, .7, .2, 1), border-color .18s, background .18s;
+      overflow: hidden
+    }
+
+    .style::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(120px 80px at 50% 0%, rgba(123, 97, 255, .16), transparent 70%);
+      opacity: 0;
+      transition: .2s
+    }
+
+    .style:hover {
+      transform: translateY(-3px);
+      border-color: var(--line2)
+    }
+
+    .style:hover::before {
+      opacity: 1
+    }
+
+    .style.sel {
+      border-color: var(--acc);
+      background: rgba(123, 97, 255, .1);
+      box-shadow: 0 0 0 1px var(--acc) inset, 0 10px 26px var(--glow)
+    }
+
+    .style .emoji {
+      font-size: 23px;
+      display: block
+    }
+
+    .style .name {
+      font-weight: 750;
+      font-size: 14px;
+      margin-top: 8px;
+      letter-spacing: -.01em
+    }
+
+    .style .desc {
+      color: var(--muted);
+      font-size: 11.5px;
+      margin-top: 3px;
+      line-height: 1.4
+    }
+
+    .style .check {
+      position: absolute;
+      top: 11px;
+      right: 11px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--grad);
+      display: none;
+      place-items: center;
+      font-size: 10px;
+      color: #fff;
+      box-shadow: 0 4px 12px var(--glow)
+    }
+
+    .style.sel .check {
+      display: grid;
+      animation: pop .25s cubic-bezier(.2, 1.5, .4, 1)
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(0)
+      }
+
+      to {
+        transform: scale(1)
+      }
+    }
+
+    /* primary button */
+    .gen {
+      margin-top: 22px;
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      background: var(--grad);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 15.5px;
+      padding: 16px;
+      letter-spacing: .01em;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 14px 38px var(--glow);
+      transition: transform .12s, filter .15s
+    }
+
+    .gen::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -60%;
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .35), transparent);
+      transform: skewX(-20deg);
+      transition: left .6s
+    }
+
+    .gen:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.06)
+    }
+
+    .gen:hover:not(:disabled)::after {
+      left: 130%
+    }
+
+    .gen:active:not(:disabled) {
+      transform: translateY(0)
+    }
+
+    .gen:disabled {
+      opacity: .45;
+      cursor: not-allowed
+    }
+
+    /* progress */
+    .prog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px
+    }
+
+    .prog-phase {
+      font-weight: 750;
+      font-size: 15px
+    }
+
+    .prog-pct {
+      font-variant-numeric: tabular-nums;
+      color: var(--lime);
+      font-weight: 850;
+      font-size: 22px;
+      letter-spacing: -.02em
+    }
+
+    .bar {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .06);
+      overflow: hidden;
+      position: relative
+    }
+
+    .bar>div {
+      height: 100%;
+      background: linear-gradient(90deg, var(--acc), var(--cyan));
+      border-radius: 999px;
+      transition: width .6s cubic-bezier(.4, 0, .2, 1);
+      box-shadow: 0 0 18px rgba(123, 97, 255, .7);
+      position: relative
+    }
+
+    .bar>div::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .3), transparent);
+      background-size: 200% 100%;
+      animation: sheen 1.4s linear infinite
+    }
+
+    @keyframes sheen {
+      from {
+        background-position: 200% 0
+      }
+
+      to {
+        background-position: -200% 0
+      }
+    }
+
+    .term {
+      margin-top: 16px;
+      background: #06060a;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: 'JetBrains Mono', 'SF Mono', monospace;
+      font-size: 11.5px;
+      color: #86869f;
+      max-height: 170px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      line-height: 1.65
+    }
+
+    .spin {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255, 255, 255, .22);
+      border-top-color: var(--lime);
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      vertical-align: -2px;
+      margin-right: 9px
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    video {
+      width: 100%;
+      border-radius: 14px;
+      background: #000;
+      display: block;
+      border: 1px solid var(--line2)
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px
+    }
+
+    .btn-2 {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-weight: 750;
+      font-size: 14px;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      transition: transform .12s, background .15s, filter .15s
+    }
+
+    .btn-2:active {
+      transform: scale(.98)
+    }
+
+    .btn-dl {
+      background: var(--grad);
+      color: #fff;
+      border: none;
+      box-shadow: 0 10px 26px var(--glow)
+    }
+
+    .btn-dl:hover {
+      filter: brightness(1.07)
+    }
+
+    .btn-again {
+      background: var(--ink2);
+      color: var(--text)
+    }
+
+    .btn-again:hover {
+      background: #1c1c24
+    }
+
+    .errbox {
+      color: var(--err);
+      background: rgba(255, 107, 129, .08);
+      border: 1px solid rgba(255, 107, 129, .28);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      line-height: 1.5
+    }
+
+    .meta {
+      color: var(--faint);
+      font-size: 12.5px;
+      margin-top: 14px
+    }
+
+    /* capacity strip */
+    .cap {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+      background: var(--ink2);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 13px 18px;
+      margin-bottom: 16px;
+      font-size: 13px
+    }
+
+    .cap .pill {
+      font-weight: 800;
+      letter-spacing: .04em
+    }
+
+    .cap .run {
+      color: var(--cyan)
+    }
+
+    .cap .q {
+      color: var(--amber)
+    }
+
+    .cap .dn {
+      color: var(--ok)
+    }
+
+    .cap .sep {
+      color: var(--faint)
+    }
+
+    /* job grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px
+    }
+
+    .jcard {
+      background: linear-gradient(180deg, var(--panel), var(--panel2));
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color .18s, transform .14s
+    }
+
+    .jcard:hover {
+      border-color: var(--line2);
+      transform: translateY(-2px)
+    }
+
+    .jcard .jp {
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.45;
+      max-height: 42px;
+      overflow: hidden
+    }
+
+    .jbadge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(123, 97, 255, .16);
+      color: var(--acc2);
+      align-self: flex-start;
+      border: 1px solid rgba(123, 97, 255, .25)
+    }
+
+    .jstat {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--muted)
+    }
+
+    .jstat .pct {
+      font-variant-numeric: tabular-nums;
+      font-weight: 850;
+      color: var(--lime)
+    }
+
+    .jdone {
+      color: var(--ok);
+      font-weight: 750
+    }
+
+    .jerr {
+      color: var(--err);
+      font-weight: 750
+    }
+
+    .mini-dl {
+      display: inline-block;
+      text-decoration: none;
+      text-align: center;
+      border-radius: 10px;
+      padding: 10px;
+      font-weight: 750;
+      font-size: 13px;
+      background: var(--grad);
+      color: #fff;
+      box-shadow: 0 8px 20px var(--glow)
+    }
+
+    /* batch composer */
+    .composer {
+      padding: 18px 20px;
+      margin-bottom: 14px
+    }
+
+    .composer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px
+    }
+
+    .composer-num {
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--acc2);
+      font-weight: 800
+    }
+
+    .composer-del {
+      background: rgba(255, 107, 129, .12);
+      color: var(--err);
+      border: 1px solid rgba(255, 107, 129, .3);
+      border-radius: 9px;
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1;
+      transition: .15s
+    }
+
+    .composer-del:hover {
+      background: rgba(255, 107, 129, .25)
+    }
+
+    .composer-controls {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px
+    }
+
+    .ctrl {
+      flex: 1
+    }
+
+    .ctrl-label {
+      font-size: 10.5px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: var(--faint);
+      font-weight: 800;
+      margin-bottom: 6px
+    }
+
+    .ctrl select,
+    .selin {
+      width: 100%;
+      background: var(--ink2);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 12px 13px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 650;
+      cursor: pointer;
+      outline: none;
+      appearance: none;
+      transition: .18s;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%239b9aa7' stroke-width='2'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 13px center
+    }
+
+    .ctrl select:focus,
+    .selin:focus {
+      border-color: rgba(123, 97, 255, .7);
+      box-shadow: 0 0 0 3px rgba(123, 97, 255, .14)
+    }
+
+    .ctrl option,
+    .selin option {
+      background: #101014;
+      color: var(--text)
+    }
+
+    .composer-actions {
+      margin: 4px 0 6px
+    }
+
+    .add-row {
+      width: 100%;
+      background: rgba(123, 97, 255, .07);
+      border: 1px dashed rgba(123, 97, 255, .42);
+      color: var(--acc2);
+      border-radius: 12px;
+      padding: 13px;
+      font-family: inherit;
+      font-weight: 750;
+      font-size: 14px;
+      cursor: pointer;
+      transition: .15s
+    }
+
+    .add-row:hover:not(:disabled) {
+      background: rgba(123, 97, 255, .15)
+    }
+
+    .add-row:disabled {
+      opacity: .4;
+      cursor: not-allowed
+    }
+
+    /* presenter upload dropzone */
+    .drop {
+      border: 1.5px dashed var(--line2);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: .18s;
+      background: var(--ink2);
+      position: relative
+    }
+
+    .drop:hover {
+      border-color: var(--acc);
+      background: rgba(123, 97, 255, .06)
+    }
+
+    .drop.has {
+      border-style: solid;
+      border-color: var(--acc)
+    }
+
+    .drop .big {
+      font-size: 26px
+    }
+
+    .drop .t {
+      font-weight: 700;
+      font-size: 14px;
+      margin-top: 6px
+    }
+
+    .drop .s {
+      color: var(--faint);
+      font-size: 12px;
+      margin-top: 3px
+    }
+
+    .thumbs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 12px;
+      flex-wrap: wrap
+    }
+
+    .thumbs img {
+      width: 54px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--line2)
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--ink2);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: .15s
+    }
+
+    .chip:hover {
+      border-color: var(--line2)
+    }
+
+    .chip.on {
+      background: rgba(123, 97, 255, .14);
+      border-color: var(--acc);
+      color: #fff
+    }
+
+    @media(max-width:760px) {
+      .styles {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .grid {
+        grid-template-columns: 1fr
+      }
+
+      .composer-controls {
+        flex-direction: column
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script src="/static/vendor/react.js"></script>
+  <script src="/static/vendor/react-dom.js"></script>
+  <script src="/static/vendor/htm.js"></script>
+  <script>
+    // Libraries served locally (no external CDN) — loads instantly, works offline/over tunnels.
+    const { useState, useEffect, useRef, useCallback } = React;
+    const createRoot = ReactDOM.createRoot;
+    const html = htm.bind(React.createElement);
+
+    // ── auth token (persisted) ──────────────────────────────────────────────────
+    let TOKEN = localStorage.getItem('studio_token') || '';
+    const setToken = (t) => { TOKEN = t || ''; t ? localStorage.setItem('studio_token', t) : localStorage.removeItem('studio_token'); };
+    const _hdr = (extra = {}) => TOKEN ? { ...extra, Authorization: 'Bearer ' + TOKEN } : extra;
+    // open the scene editor as an in-app overlay (same URL, no new tab)
+    function openEditorOverlay(id) {
+      let ov = document.getElementById('editorOverlay');
+      if (!ov) {
+        ov = document.createElement('div'); ov.id = 'editorOverlay';
+        ov.style.cssText = 'position:fixed;inset:0;z-index:2000;background:rgba(6,6,10,.7);backdrop-filter:blur(6px);display:none;flex-direction:column;padding:10px';
+        ov.innerHTML = '<div style="display:flex;align-items:center;gap:10px;padding:4px 6px 10px"><b style="color:#a78bff;font-weight:800">✂ Scene Editor</b><div style="flex:1"></div><button id="editorClose" style="background:#212127;color:#f4f3ef;border:1px solid #33333c;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer">✕ Close</button></div><iframe id="editorFrame" style="flex:1;width:100%;border:1px solid #33333c;border-radius:14px;background:#16161a"></iframe>';
+        document.body.appendChild(ov);
+        ov.querySelector('#editorClose').onclick = () => { ov.style.display = 'none'; document.getElementById('editorFrame').src = 'about:blank'; document.body.style.overflow = ''; };
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && ov.style.display === 'flex') ov.querySelector('#editorClose').click(); });
+      }
+      document.getElementById('editorFrame').src = '/editor?job=' + id + '&token=' + encodeURIComponent(TOKEN);
+      ov.style.display = 'flex'; document.body.style.overflow = 'hidden';
+    }
+    async function _json(r) {
+      if (r.status === 401) { setToken(''); location.reload(); throw new Error('session expired'); }
+      if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || 'request failed');
+      return r.json();
+    }
+    const api = {
+      styles: () => fetch('/api/styles').then(r => r.json()),
+      langs: () => fetch('/api/languages').then(r => r.json()),
+      cpuSubjects: () => fetch('/api/cpu-subjects').then(r => r.json()),
+      stats: () => fetch('/api/stats', { headers: _hdr() }).then(r => r.json()),
+      jobs: () => fetch('/api/jobs', { headers: _hdr() }).then(_json),
+      gen: (
+        prompt,
+        style,
+        lang,
+        bilingual = false,
+        face_id = '',
+        voice = '',
+        avatar_id = '',
+        avatar_preset = '',
+        avatar_position = '',
+        avatar_shape = '',
+        renderer = 'veo',
+        avatar_mode = '',
+        consent = false,
+        compute = 'gpu',
+        subject = ''
+      ) =>
+        fetch('/api/generate', {
+          method: 'POST',
+          headers: _hdr({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({
+            prompt,
+            style,
+            lang,
+            bilingual,
+            face_id,
+            voice,
+            avatar_id,
+            avatar_preset,
+            avatar_position,
+            avatar_shape,
+            renderer,
+            avatar_mode,
+            consent,
+            compute,
+            subject
+          })
+        }).then(_json),
+      uploadFace: (files) => { const fd = new FormData();[...files].slice(0, 3).forEach(f => fd.append('files', f)); return fetch('/api/upload-face', { method: 'POST', headers: _hdr(), body: fd }).then(_json); },
+      uploadAvatar: (files) => { const fd = new FormData();[...files].slice(0, 1).forEach(f => fd.append('files', f)); return fetch('/api/upload-avatar', { method: 'POST', headers: _hdr(), body: fd }).then(_json); },
+      avatars: () => fetch('/api/avatars', { headers: _hdr() }).then(_json),
+      uploadPhotos: (files) => { const fd = new FormData();[...files].slice(0, 30).forEach(f => fd.append('files', f)); return fetch('/api/upload-photos', { method: 'POST', headers: _hdr(), body: fd }).then(_json); },
+      walkthrough: (req) => fetch('/api/walkthrough', { method: 'POST', headers: _hdr({ 'Content-Type': 'application/json' }), body: JSON.stringify(req) }).then(_json),
+      animateWhiteboard: async (images, audios = [], duration = 8.0, quality = 'medium') => {
+        const fd = new FormData();
+        [...images].slice(0, 10).forEach(f => fd.append('image', f));
+        if (audios && audios.length) {
+          [...audios].forEach(f => { if (f) fd.append('audio', f); });
+        }
+        fd.append('duration', duration);
+        fd.append('quality', quality);
+        const res = await fetch('/api/whiteboard/animate', {
+          method: 'POST',
+          headers: _hdr(),
+          body: fd,
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.detail || 'Whiteboard animation failed');
+        }
+        const blob = await res.blob();
+        return URL.createObjectURL(blob);
+      },
+      job: (id) => fetch('/api/jobs/' + id, { headers: _hdr() }).then(_json),
+      cancel: (id) => fetch('/api/jobs/' + id, { method: 'DELETE', headers: _hdr() }).then(_json),
+      // media URLs carry the token as a query param (<video>/<a> can't send headers)
+      videoUrl: (id, lang = '') => '/api/jobs/' + id + '/video?lang=' + lang + '&token=' + encodeURIComponent(TOKEN),
+      downloadUrl: (id) => '/api/jobs/' + id + '/download?token=' + encodeURIComponent(TOKEN),
+      editorUrl: (id) => '/editor?job=' + id + '&token=' + encodeURIComponent(TOKEN),
+      me: () => fetch('/api/auth/me', { headers: _hdr() }).then(_json),
+      login: (email, password) => fetch('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) }).then(_json),
+      register: (email, password, invite_code) => fetch('/api/auth/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password, invite_code }) }).then(_json),
+    };
+
+    function LangPicker({ langs, value, onChange }) {
+      return html`<div style=${{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '6px' }}>
+    ${langs.map(l => html`
+      <button key=${l.key} onClick=${() => onChange(l.key)}
+        class=${'tab' + (value === l.key ? ' on' : '')} style=${{ padding: '9px 14px', fontSize: '13px', border: '1px solid var(--border)' }}>
+        ${l.emoji} ${l.label}
+      </button>`)}
+  </div>`;
+    }
+
+    function StylePicker({ styles, value, onChange }) {
+      return html`<div class="styles">
+    ${styles.map(s => html`
+      <div key=${s.key} class=${'style' + (value === s.key ? ' sel' : '')} onClick=${() => onChange(s.key)}>
+        <div class="check">✓</div><div class="emoji">${s.emoji}</div>
+        <div class="name">${s.label}</div><div class="desc">${s.desc}</div>
+      </div>`)}
+  </div>`;
+    }
+
+    const VOICES = [
+      { key: '', label: 'Default (matches style)' },
+      { key: 'Aoede', label: 'Aoede · warm female' },
+      { key: 'Kore', label: 'Kore · confident female' },
+      { key: 'Leda', label: 'Leda · youthful female' },
+      { key: 'Charon', label: 'Charon · deep male' },
+      { key: 'Puck', label: 'Puck · upbeat male' },
+      { key: 'Fenrir', label: 'Fenrir · intense male' },
+    ];
+    const PRESENTER_STYLES = new Set(['motion_graphics', 'neon_cyber', 'vintage_print', 'bold_minimal']);
+    const AVATAR_POSITIONS = [
+      { key: '', label: 'Auto' },
+      { key: 'bottom-right', label: '↘ Bottom-right' },
+      { key: 'bottom-left', label: '↙ Bottom-left' },
+      { key: 'top-right', label: '↗ Top-right' },
+      { key: 'top-left', label: '↖ Top-left' },
+    ];
+    const AVATAR_SHAPES = [
+      { key: '', label: 'Auto' },
+      { key: 'circle', label: '⚪ Circle' },
+      { key: 'rounded', label: '▢ Rounded' },
+    ];
+
+    /* ───────────────── single mode ───────────────── */
+    function Single({ styles, langs }) {
+      const [prompt, setPrompt] = useState(''); const [style, setStyle] = useState('educational');
+      const [lang, setLang] = useState('indian_english');
+      const [bilingual, setBilingual] = useState(false);
+      const [renderer, setRenderer] = useState('veo');
+      const [compute, setCompute] = useState('gpu');          // 'gpu' = motion pipeline · 'cpu' = canvas lesson
+      const [subject, setSubject] = useState('history'); const [cpuSubjects, setCpuSubjects] = useState([]);
+      useEffect(() => { api.cpuSubjects().then(setCpuSubjects).catch(() => { }); }, []);
+      const cpu = compute === 'cpu';
+      const pickCompute = (c) => { setCompute(c); if (c === 'cpu') setRenderer('veo'); };
+      const [avatarMode, setAvatarMode] = useState('bubble');   // 'teacher' = AI-teacher vertical reel · 'bubble' = corner bubble
+      const [teachers, setTeachers] = useState([]); const [consent, setConsent] = useState(false);
+      const [kind, setKind] = useState('');
+      const [wbMode, setWbMode] = useState('prompt');
+      const [view, setView] = useState('form'); const [job, setJob] = useState(null);
+      const [prog, setProg] = useState({ phase: '', percent: 0, scenes_done: 0, scenes_total: 0, tail: '' });
+      const [err, setErr] = useState('');
+      const [activeLang, setActiveLang] = useState('en');
+      const [isBilingual, setIsBilingual] = useState(false);
+      const [voice, setVoice] = useState('');
+      const [faceId, setFaceId] = useState(''); const [faceThumbs, setFaceThumbs] = useState([]); const [uploading, setUploading] = useState(false);
+      const [avatarId, setAvatarId] = useState(''); const [avatarThumb, setAvatarThumb] = useState('');
+      const [avatarPreset, setAvatarPreset] = useState(''); const [avatarPresets, setAvatarPresets] = useState([]);
+      const [avatarPosition, setAvatarPosition] = useState(''); const [avatarShape, setAvatarShape] = useState('');
+      const [uploadingAvatar, setUploadingAvatar] = useState(false);
+      const [wbImages, setWbImages] = useState([]);
+      const [wbImageThumbs, setWbImageThumbs] = useState([]);
+      const [wbAudios, setWbAudios] = useState([]);
+      const [wbAudioNames, setWbAudioNames] = useState([]);
+      const [wbDuration, setWbDuration] = useState(8.0);
+      const [wbQuality, setWbQuality] = useState('medium');
+      const [wbVideoUrl, setWbVideoUrl] = useState('');
+      const fileInp = useRef(null);
+      const avatarInp = useRef(null);
+      const wbImageInp = useRef(null);
+      const wbAudioInp = useRef(null);
+      const poll = useRef(null);
+      const videoRef = useRef(null);
+      useEffect(() => () => clearInterval(poll.current), []);
+      useEffect(() => { api.avatars().then(r => { setAvatarPresets(r.presets || []); setTeachers(r.teachers || []); }).catch(() => { }); }, []);
+      const onFaces = async (e) => {
+        const files = e.target.files; if (!files || !files.length) return;
+        setUploading(true); setErr('');
+        try {
+          const { face_id } = await api.uploadFace(files);
+          setFaceId(face_id);
+          setFaceThumbs([...files].slice(0, 3).map(f => URL.createObjectURL(f)));
+          // presenter needs a motion-graphics style → default if not already one
+          if (!PRESENTER_STYLES.has(style)) setStyle('motion_graphics');
+        } catch (e) { setErr(e.message); } finally { setUploading(false); }
+      };
+      const clearFaces = () => { setFaceId(''); setFaceThumbs([]); if (fileInp.current) fileInp.current.value = ''; };
+
+      const onAvatarUpload = async (e) => {
+        const files = e.target.files; if (!files || !files.length) return;
+        setUploadingAvatar(true); setErr('');
+        try {
+          const { avatar_id } = await api.uploadAvatar(files);
+          setAvatarId(avatar_id); setAvatarPreset('');
+          setAvatarThumb(URL.createObjectURL(files[0]));
+        } catch (e) { setErr(e.message); } finally { setUploadingAvatar(false); }
+      };
+      const teacher = avatarMode === 'teacher' ? teachers.find(t => t.id === avatarPreset) : null;
+      // a preset teacher's face must match the narration voice: offer only her/his voices
+      const voiceOpts = teacher ? VOICES.filter(v => teacher.voices.includes(v.key)) : VOICES;
+      const pickAvatarPreset = (id) => {
+        setAvatarPreset(id); setAvatarId(''); setAvatarThumb('');
+        const t = avatarMode === 'teacher' && teachers.find(x => x.id === id); if (t && !t.voices.includes(voice)) setVoice(t.voices[0]);
+      };
+      const clearAvatar = () => { setAvatarId(''); setAvatarPreset(''); setAvatarThumb(''); setConsent(false); if (avatarInp.current) avatarInp.current.value = ''; };
+      const switchMode = (m) => { if (m !== avatarMode) { setAvatarMode(m); clearAvatar(); } };
+      const needConsent = avatarMode === 'teacher' && !!avatarId && !consent;
+
+      const onWbImages = (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        const selected = files.slice(0, 10);
+        setWbImages(selected);
+        setWbImageThumbs(selected.map(f => URL.createObjectURL(f)));
+      };
+      const clearWbImages = () => {
+        wbImageThumbs.forEach(url => URL.revokeObjectURL(url));
+        setWbImages([]);
+        setWbImageThumbs([]);
+        if (wbImageInp.current) wbImageInp.current.value = '';
+      };
+
+      const onWbAudios = (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        setWbAudios(files);
+        setWbAudioNames(files.map(f => f.name));
+      };
+      const clearWbAudios = () => {
+        setWbAudios([]);
+        setWbAudioNames([]);
+        if (wbAudioInp.current) wbAudioInp.current.value = '';
+      };
+
+      const start = useCallback(async () => {
+        if (renderer === 'whiteboard' && wbMode === 'upload') {
+          if (!wbImages.length) return;
+          setView('progress'); setErr('');
+          setProg({ phase: 'Rendering whiteboard animation…', percent: 20, scenes_done: 0, scenes_total: wbImages.length, tail: 'Tracing paths & rendering hand-drawn video…' });
+          try {
+            const url = await api.animateWhiteboard(wbImages, wbAudios, wbDuration, wbQuality);
+            setWbVideoUrl(url);
+            setProg({ phase: 'Complete', percent: 100, scenes_done: wbImages.length, scenes_total: wbImages.length, tail: 'Render finished!' });
+            setView('done');
+          } catch (e) {
+            setErr(e.message);
+            setView('error');
+          }
+          return;
+        }
+
+        if (!prompt.trim()) return; setView('progress'); setErr('');
+        setProg({ phase: 'starting', percent: 2, scenes_done: 0, scenes_total: 0, tail: '' });
+        try {
+          const teacherOn = !cpu && avatarMode === 'teacher' && (avatarId || avatarPreset);   // the AI teacher lip-syncs ONE language
+          const { job_id } = cpu
+            ? await api.gen(prompt, style, lang, false, '', voice, '', '', '', '', renderer, '', false, 'cpu', subject)
+            : await api.gen(prompt, style, lang, teacherOn ? false : bilingual, faceId, voice, avatarId, avatarPreset,
+                            avatarPosition, avatarShape, renderer, (avatarId || avatarPreset) ? avatarMode : '', consent);
+          if (cpu) { setJob(job_id); setIsBilingual(false); setActiveLang(''); setKind(''); }
+          else { setJob(job_id); setIsBilingual(!teacherOn && bilingual); setActiveLang(teacherOn ? '' : 'en'); setKind(teacherOn ? 'teacher' : ''); }
+          poll.current = setInterval(async () => {
+            const s = await api.job(job_id);
+            if (s.status === 'running' || s.status === 'queued') setProg(s);
+            else if (s.status === 'done') { clearInterval(poll.current); setProg(p => ({ ...p, percent: 100 }));
+              if (s.kind === 'teacher') { setKind('teacher'); setIsBilingual(false); if (s.error) setErr(s.error); }
+              else if (s.has_hi) setIsBilingual(true);
+              setView('done'); }
+            else if (s.status === 'error') { clearInterval(poll.current); setErr(s.error || 'failed'); setView('error'); }
+          }, 1600);
+        } catch (e) { setErr(e.message); setView('error'); }
+      }, [prompt, style, lang, bilingual, faceId, voice, avatarId, avatarPreset, avatarPosition, avatarShape, renderer, avatarMode, consent, compute, subject, wbMode, wbImages, wbAudios, wbDuration, wbQuality]);
+
+      const reset = () => {
+        clearInterval(poll.current);
+        setView('form');
+        setJob(null);
+        setErr('');
+        if (wbVideoUrl) {
+          URL.revokeObjectURL(wbVideoUrl);
+          setWbVideoUrl('');
+        }
+      };
+
+      const switchLang = (newLang) => {
+        const v = videoRef.current;
+        if (!v) return;
+        const t = v.currentTime; const playing = !v.paused;
+        v.src = api.videoUrl(job, newLang);
+        v.load();
+        v.addEventListener('loadedmetadata', () => { v.currentTime = t; if (playing) v.play(); }, { once: true });
+        setActiveLang(newLang);
+      };
+
+      if (view === 'form') return html`<div>
+    <div class="hero">
+      <h2>${renderer === 'whiteboard' ? html`Turn drawings into a <span class="g">whiteboard video</span>.` : html`Turn a prompt into a <span class="g">cinematic video</span>.`}</h2>
+      <p>${renderer === 'whiteboard' ? 'Upload whiteboard diagrams, add optional narration audio, and generate a hand-drawn reveal video.' : 'Describe a topic, pick a style, generate a fully narrated, subtitled video.'}</p>
+    </div>
+    <div class="card">
+      <div class="label">Compute</div>
+      <div style=${{ display: 'flex', gap: '8px', marginTop: '10px', flexWrap: 'wrap' }}>
+        <button type="button" onClick=${() => pickCompute('gpu')}
+          style=${{ padding: '8px 16px', borderRadius: '10px', border: !cpu ? '1px solid #a78bff' : '1px solid #33333c',
+                    background: !cpu ? '#29233f' : '#212127', color: '#f4f3ef', cursor: 'pointer' }}>
+          GPU · cinematic motion
+        </button>
+        <button type="button" onClick=${() => pickCompute('cpu')}
+          style=${{ padding: '8px 16px', borderRadius: '10px', border: cpu ? '1px solid #a78bff' : '1px solid #33333c',
+                    background: cpu ? '#29233f' : '#212127', color: '#f4f3ef', cursor: 'pointer' }}>
+          CPU · animated lesson (no GPU)
+        </button>
+      </div>
+      <div class="s" style=${{ marginTop: '8px', color: 'var(--faint)', fontSize: '13px' }}>
+        ${cpu ? 'Precise animated diagrams, maps, timelines and charts, narrated in Hinglish — drawn on the CPU, about ₹25–50 per minute.'
+              : 'Cinematic AI motion on the GPU (MiniMax / Veo), hyperframe or whiteboard.'}</div>
+      ${cpu ? html`
+        <div class="label" style=${{ marginTop: '18px' }}>Subject</div>
+        <select class="selin" value=${subject} onChange=${e => setSubject(e.target.value)} style=${{ marginTop: '8px' }}>
+          ${cpuSubjects.map(o => html`<option key=${o.key} value=${o.key}>${o.label}</option>`)}
+        </select>` : null}
+      <div class="label" style=${{ marginTop: '18px', display: cpu ? 'none' : 'block' }}>Video Model / Renderer</div>
+      <div style=${{ display: cpu ? 'none' : 'flex', gap: '8px', marginTop: '10px', flexWrap: 'wrap' }}>
+        <button
+          type="button"
+          onClick=${() => setRenderer('veo')}
+          style=${{
+          padding: '8px 16px',
+          borderRadius: '10px',
+          border: renderer === 'veo' ? '1px solid #a78bff' : '1px solid #33333c',
+          background: renderer === 'veo' ? '#29233f' : '#212127',
+          color: '#f4f3ef',
+          cursor: 'pointer'
+        }}
+        >
+          VEO
+        </button>
+
+        <button
+          type="button"
+          onClick=${() => setRenderer('minimax')}
+          style=${{
+          padding: '8px 16px',
+          borderRadius: '10px',
+          border: renderer === 'minimax' ? '1px solid #a78bff' : '1px solid #33333c',
+          background: renderer === 'minimax' ? '#29233f' : '#212127',
+          color: '#f4f3ef',
+          cursor: 'pointer'
+        }}
+        >
+          MiniMax (our GPU)
+        </button>
+
+        <button
+          type="button"
+          onClick=${() => setRenderer('hyperframe')}
+          style=${{
+          padding: '8px 16px',
+          borderRadius: '10px',
+          border: renderer === 'hyperframe' ? '1px solid #a78bff' : '1px solid #33333c',
+          background: renderer === 'hyperframe' ? '#29233f' : '#212127',
+          color: '#f4f3ef',
+          cursor: 'pointer'
+        }}
+        >
+          HyperFrame
+        </button>
+
+        <button
+          type="button"
+          onClick=${() => setRenderer('whiteboard')}
+          style=${{
+          padding: '8px 16px',
+          borderRadius: '10px',
+          border: renderer === 'whiteboard' ? '1px solid #a78bff' : '1px solid #33333c',
+          background: renderer === 'whiteboard' ? '#29233f' : '#212127',
+          color: '#f4f3ef',
+          cursor: 'pointer'
+        }}
+        >
+          Whiteboard Animator
+        </button>
+      </div>
+
+      ${renderer === 'whiteboard' ? html`
+        <div style=${{ display: 'flex', gap: '8px', marginTop: '18px' }}>
+          <button type="button" class=${'tab' + (wbMode === 'prompt' ? ' on' : '')}
+            onClick=${() => setWbMode('prompt')}
+            style=${{ padding: '8px 16px', fontSize: '13px', cursor: 'pointer' }}>
+            ✨ From Prompt (AI)
+          </button>
+          <button type="button" class=${'tab' + (wbMode === 'upload' ? ' on' : '')}
+            onClick=${() => setWbMode('upload')}
+            style=${{ padding: '8px 16px', fontSize: '13px', cursor: 'pointer' }}>
+            📁 Upload Drawings
+          </button>
+        </div>
+
+        ${wbMode === 'upload' ? html`
+          <div class="label" style=${{ marginTop: '20px' }}>Whiteboard Images <span style=${{ color: 'var(--faint)', fontWeight: 600, letterSpacing: 0, textTransform: 'none' }}>· required (1–10 images)</span></div>
+          <input ref=${wbImageInp} type="file" accept="image/*" multiple style=${{ display: 'none' }} onChange=${onWbImages}/>
+          <div class=${'drop' + (wbImages.length ? ' has' : '')} onClick=${() => !wbImages.length && wbImageInp.current && wbImageInp.current.click()}>
+            ${wbImages.length ? html`
+              <div class="t">✓ ${wbImages.length} image(s) selected</div>
+              <div class="thumbs" style=${{ flexWrap: 'wrap', gap: '8px', justifyContent: 'center' }}>
+                ${wbImageThumbs.map((src, i) => html`<img key=${i} src=${src} style=${{ width: '64px', height: '64px', objectFit: 'cover', borderRadius: '8px' }}/>`)}
+              </div>
+              <div class="s" style=${{ marginTop: '10px', color: 'var(--acc2)', cursor: 'pointer' }} onClick=${e => { e.stopPropagation(); clearWbImages(); }}>✕ remove</div>`
+              : html`
+              <div class="big">📋</div>
+              <div class="t">Upload 1–10 whiteboard images or diagrams</div>
+              <div class="s">Supports PNG, JPG, WebP. The animator creates a hand-drawn stroke reveal video.</div>`}
+          </div>
+
+          <div class="label" style=${{ marginTop: '20px' }}>Audio Narration <span style=${{ color: 'var(--faint)', fontWeight: 600, letterSpacing: 0, textTransform: 'none' }}>· optional matching audio clips</span></div>
+          <input ref=${wbAudioInp} type="file" accept="audio/*" multiple style=${{ display: 'none' }} onChange=${onWbAudios}/>
+          <div class=${'drop' + (wbAudios.length ? ' has' : '')} onClick=${() => !wbAudios.length && wbAudioInp.current && wbAudioInp.current.click()}>
+            ${wbAudios.length ? html`
+              <div class="t">✓ ${wbAudios.length} audio clip(s) selected</div>
+              <div class="s" style=${{ marginTop: '6px' }}>${wbAudioNames.join(', ')}</div>
+              <div class="s" style=${{ marginTop: '10px', color: 'var(--acc2)', cursor: 'pointer' }} onClick=${e => { e.stopPropagation(); clearWbAudios(); }}>✕ remove</div>`
+              : html`
+              <div class="big">🎙️</div>
+              <div class="t">Upload audio narration (optional)</div>
+              <div class="s">If provided, animation syncs with your audio; otherwise scene duration is used.</div>`}
+          </div>
+
+          <div class="composer-controls" style=${{ marginTop: '18px' }}>
+            <div class="ctrl">
+              <div class="ctrl-label">Scene Duration (seconds)</div>
+              <input type="number" min="2" max="60" step="0.5" class="selin" value=${wbDuration} onInput=${e => setWbDuration(parseFloat(e.target.value) || 8.0)}
+                style=${{ width: '100%', boxSizing: 'border-box' }}/>
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-label">Quality</div>
+              <select class="selin" value=${wbQuality} onChange=${e => setWbQuality(e.target.value)}>
+                <option value="low">Low (Fast)</option>
+                <option value="medium">Medium</option>
+                <option value="high">High (HQ)</option>
+              </select>
+            </div>
+          </div>
+        ` : html`
+          <div class="label" style=${{ marginTop: '20px' }}>Your prompt</div>
+          <textarea style=${{ minHeight: '90px' }} placeholder="e.g. Explain how photosynthesis converts sunlight into glucose"
+            value=${prompt} onInput=${e => setPrompt(e.target.value)}></textarea>
+
+          <div class="label" style=${{ marginTop: '20px' }}>Narration · accent & language</div>
+          <${LangPicker} langs=${langs} value=${lang} onChange=${setLang}/>
+
+          <div class="composer-controls" style=${{ marginTop: '16px' }}>
+            <div class="ctrl">
+              <div class="ctrl-label">Voice</div>
+              <select class="selin" value=${voice} onChange=${e => setVoice(e.target.value)}>
+                ${voiceOpts.map(v => html`<option key=${v.key} value=${v.key}>${v.label}</option>`)}
+              </select>
+            </div>
+          </div>
+        `}
+      ` : html`
+        <div class="label" style=${{ marginTop: '22px' }}>Your prompt</div>
+        <textarea style=${{ minHeight: '90px' }} placeholder="e.g. How mRNA vaccines teach your cells to fight viruses"
+          value=${prompt} onInput=${e => setPrompt(e.target.value)}></textarea>
+
+        ${!cpu ? html`
+        <div class="label" style=${{ marginTop: '22px' }}>Visual style</div>
+        <${StylePicker} styles=${styles} value=${style} onChange=${setStyle}/>
+        <div class="label" style=${{ marginTop: '22px' }}>Narration · accent & language</div>
+        <${LangPicker} langs=${langs} value=${lang} onChange=${setLang}/>` : null}
+
+        ${!cpu && (renderer === 'veo' || renderer === 'minimax') ? html`
+          <div class="label" style=${{ marginTop: '22px' }}>Presenter <span style=${{ color: 'var(--faint)', fontWeight: 600, letterSpacing: 0, textTransform: 'none' }}>· optional — put a real person in the video</span></div>
+          <input ref=${fileInp} type="file" accept="image/*" multiple style=${{ display: 'none' }} onChange=${onFaces}/>
+          <div class=${'drop' + (faceId ? ' has' : '')} onClick=${() => !faceId && fileInp.current && fileInp.current.click()}>
+            ${uploading ? html`<div class="t"><span class="spin"></span>Uploading…</div>`
+              : faceId ? html`
+                <div class="t">✓ Presenter set — your video will feature this person</div>
+                <div class="thumbs">${faceThumbs.map((src, i) => html`<img key=${i} src=${src}/>`)}</div>
+                <div class="s" style=${{ marginTop: '10px', color: 'var(--acc2)', cursor: 'pointer' }} onClick=${e => { e.stopPropagation(); clearFaces(); }}>✕ remove</div>`
+                : html`
+                <div class="big">🧑‍🎤</div>
+                <div class="t">Upload 1–3 photos of a person</div>
+                <div class="s">Veo keeps their face across the whole video (motion-graphics styles)</div>`}
+          </div>
+
+          <div class="label" style=${{ marginTop: '22px' }}>AI Presenter <span style=${{ color: 'var(--faint)', fontWeight: 600, letterSpacing: 0, textTransform: 'none' }}>· optional — a lip-synced presenter</span></div>
+          <div style=${{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '6px' }}>
+            <button type="button" class=${'tab' + (avatarMode === 'bubble' ? ' on' : '')} onClick=${() => switchMode('bubble')}
+                    style=${{ padding: '9px 14px', fontSize: '13px', border: '1px solid var(--border)' }}>🫧 Corner bubble</button>
+            <button type="button" class=${'tab' + (avatarMode === 'teacher' ? ' on' : '')} onClick=${() => switchMode('teacher')}
+                    style=${{ padding: '9px 14px', fontSize: '13px', border: '1px solid var(--border)' }}>🎓 AI Teacher · vertical reel</button>
+          </div>
+          <div class="s" style=${{ marginTop: '8px', color: 'var(--faint)', fontSize: '13px' }}>
+            ${avatarMode === 'teacher'
+              ? 'A 9:16 reel: the teacher moves between full screen, a split card and a corner circle as the lesson goes from talking to showing. You also get the 16:9 lesson.'
+              : 'A small talking-head bubble narrates over the 16:9 video.'}</div>
+          <input ref=${avatarInp} type="file" accept="image/*" style=${{ display: 'none' }} onChange=${onAvatarUpload}/>
+          <div class=${'drop' + ((avatarId || avatarPreset) ? ' has' : '')} onClick=${() => !(avatarId || avatarPreset) && avatarInp.current && avatarInp.current.click()}>
+            ${uploadingAvatar ? html`<div class="t"><span class="spin"></span>Uploading…</div>`
+              : avatarId ? html`
+                <div class="t">✓ Avatar set — will lipsync your narration</div>
+                <div class="thumbs"><img src=${avatarThumb}/></div>
+                <div class="s" style=${{ marginTop: '10px', color: 'var(--acc2)', cursor: 'pointer' }} onClick=${e => { e.stopPropagation(); clearAvatar(); }}>✕ remove</div>`
+                : avatarPreset ? html`
+                <div class="t">✓ Avatar set — ${avatarPresets.find(p => p.id === avatarPreset)?.name || avatarPreset}</div>
+                <div class="s" style=${{ marginTop: '10px', color: 'var(--acc2)', cursor: 'pointer' }} onClick=${e => { e.stopPropagation(); clearAvatar(); }}>✕ remove</div>`
+                  : html`
+                <div class="big">🗣️</div>
+                <div class="t">Upload a photo, or pick a preset below</div>
+                <div class="s">A talking-head bubble narrates your video in sync with the audio</div>`}
+          </div>
+          ${avatarMode === 'teacher' && teachers.length && !avatarId ? html`<div style=${{ display: 'flex', gap: '14px', flexWrap: 'wrap', marginTop: '12px' }}>
+            ${teachers.map(t => html`
+              <div key=${t.id} onClick=${() => pickAvatarPreset(t.id)} style=${{ textAlign: 'center', cursor: 'pointer' }}>
+                <img src=${t.thumb} title=${t.name}
+                  style=${{ width: '64px', height: '64px', borderRadius: '50%', objectFit: 'cover', objectPosition: '50% 15%',
+                            border: avatarPreset === t.id ? '2px solid var(--acc)' : '2px solid var(--border)' }}/>
+                <div style=${{ fontSize: '12px', marginTop: '4px', color: avatarPreset === t.id ? 'var(--text)' : 'var(--faint)' }}>${t.name}</div>
+              </div>`)}
+          </div>` : null}
+          ${avatarMode === 'teacher' && avatarId ? html`
+            <label style=${{ display: 'flex', alignItems: 'flex-start', gap: '9px', cursor: 'pointer', fontSize: '13px', color: 'var(--text)', marginTop: '12px', lineHeight: '1.45' }}>
+              <input type="checkbox" checked=${consent} onChange=${e => setConsent(e.target.checked)}
+                     style=${{ width: '17px', height: '17px', marginTop: '1px', accentColor: 'var(--acc)' }}/>
+              <span>This is me, or the person in the photo has agreed to be animated. Dextora won't animate anyone's face without consent.</span>
+            </label>` : null}
+          ${avatarMode === 'bubble' && avatarPresets.length && !avatarId ? html`<div style=${{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '10px' }}>
+            ${avatarPresets.map(p => html`
+              <img key=${p.id} src=${p.thumb} title=${p.name} onClick=${() => pickAvatarPreset(p.id)}
+                style=${{
+                      width: '52px', height: '52px', borderRadius: '50%', objectFit: 'cover', cursor: 'pointer',
+                      border: avatarPreset === p.id ? '2px solid var(--acc)' : '2px solid var(--border)'
+                    }}/>`)}
+          </div>` : null}
+          ${avatarMode === 'bubble' && (avatarId || avatarPreset) ? html`<div class="composer-controls" style=${{ marginTop: '14px' }}>
+            <div class="ctrl">
+              <div class="ctrl-label">Bubble position</div>
+              <select class="selin" value=${avatarPosition} onChange=${e => setAvatarPosition(e.target.value)}>
+                ${AVATAR_POSITIONS.map(p => html`<option key=${p.key} value=${p.key}>${p.label}</option>`)}
+              </select>
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-label">Bubble shape</div>
+              <select class="selin" value=${avatarShape} onChange=${e => setAvatarShape(e.target.value)}>
+                ${AVATAR_SHAPES.map(s => html`<option key=${s.key} value=${s.key}>${s.label}</option>`)}
+              </select>
+            </div>
+          </div>` : null}
+        ` : null}
+
+        <div class="composer-controls" style=${{ marginTop: '16px' }}>
+          <div class="ctrl">
+            <div class="ctrl-label">Voice</div>
+            <select class="selin" value=${voice} onChange=${e => setVoice(e.target.value)}>
+              ${voiceOpts.map(v => html`<option key=${v.key} value=${v.key}>${v.label}</option>`)}
+            </select>
+          </div>
+          <div class="ctrl" style=${{ display: cpu ? 'none' : 'flex', alignItems: 'flex-end' }}>
+            <label style=${{ display: 'flex', alignItems: 'center', gap: '9px', cursor: 'pointer', fontSize: '14px', color: 'var(--text)', paddingBottom: '12px' }}>
+              <input type="checkbox" checked=${bilingual} onChange=${e => setBilingual(e.target.checked)}
+                     style=${{ width: '17px', height: '17px', accentColor: 'var(--acc)' }}/>
+              <span>Bilingual <b>EN + Hinglish</b></span>
+            </label>
+          </div>
+        </div>
+      `}
+
+      <button class="gen" style=${{ marginTop: '22px' }}
+        disabled=${renderer === 'whiteboard' ? (wbMode === 'upload' ? !wbImages.length : !prompt.trim()) : (!prompt.trim() || uploading || uploadingAvatar || needConsent)}
+        onClick=${start}>
+        ${cpu ? '✦ Generate Animated Lesson (CPU)'
+          : renderer === 'whiteboard'
+          ? '✦ Generate Whiteboard Animation'
+          : (avatarId || avatarPreset) ? '✦ Generate Talking Avatar Video'
+            : faceId ? '✦ Generate Presenter Video'
+              : '✦ Generate Video'}
+      </button>
+    </div></div>`;
+      if (view === 'progress') return html`<div>
+    <div class="hero"><h2>Generating…</h2><p>${renderer === 'whiteboard' ? 'Whiteboard Animation' : prompt}</p></div>
+    <div class="card">
+      <div class="prog-head"><div class="prog-phase"><span class="spin"></span>${prog.phase}</div><div class="prog-pct">${prog.percent}%</div></div>
+      <div class="bar"><div style=${{ width: prog.percent + '%' }}></div></div>
+      ${prog.scenes_total ? html`<div class="meta">Visuals: <b style=${{ color: '#ece9f5' }}>${prog.scenes_done}</b> / ${prog.scenes_total} scenes</div>` : null}
+      <div class="term">${prog.tail || 'starting…'}</div>
+    </div></div>`;
+      if (view === 'done') return html`<div>
+    <div class="hero"><h2>✨ Your video is ready</h2><p>${renderer === 'whiteboard' ? 'Whiteboard Animation' : prompt}</p></div>
+    <div class="card">
+      ${isBilingual && !wbVideoUrl ? html`<div style=${{ display: 'flex', gap: '8px', marginBottom: '12px' }}>
+        <button class=${'tab' + (activeLang === 'en' ? ' on' : '')} onClick=${() => switchLang('en')}
+                style=${{ padding: '8px 18px', fontSize: '13px', cursor: 'pointer' }}>🇬🇧 English</button>
+        <button class=${'tab' + (activeLang === 'hi' ? ' on' : '')} onClick=${() => switchLang('hi')}
+                style=${{ padding: '8px 18px', fontSize: '13px', cursor: 'pointer' }}>🇮🇳 Hinglish</button>
+      </div>` : null}
+      <video ref=${videoRef} src=${wbVideoUrl || api.videoUrl(job, isBilingual ? activeLang : '')} controls autoplay playsinline></video>
+      <div class="row">
+        <a class="btn-2 btn-dl" href=${wbVideoUrl || api.videoUrl(job, isBilingual ? activeLang : '')} download="whiteboard_animation.mp4">⬇ Download MP4</a>
+        ${job ? html`<button class="btn-2" onClick=${() => openEditorOverlay(job)}>✂ Edit scenes</button>` : null}
+        <div class="btn-2 btn-again" onClick=${reset}>↻ Generate another</div>
+      </div>
+    </div></div>`;
+      return html`<div><div class="hero"><h2>Something went wrong</h2></div>
+    <div class="card"><div class="errbox">${err}</div>
+      <div class="row"><div class="btn-2 btn-again" onClick=${reset}>← Try again</div></div></div></div>`;
+    }
+
+    /* ───────────────── batch mode ───────────────── */
+    const TERMINAL = new Set(['done', 'error', 'interrupted']);
+    function JobCard({ id, prompt, style }) {
+      const [s, setS] = useState({ status: 'queued', phase: 'Queued', percent: 0 });
+      const [cardLang, setCardLang] = useState('en');
+      const [cancelling, setCancelling] = useState(false);
+      const cardVid = useRef(null); const poll = useRef(null);
+      const onCancel = async () => {
+        if (!confirm('Stop this generation?')) return; setCancelling(true);
+        try { await api.cancel(id); const j = await api.job(id); setS(j); } catch (e) { } setCancelling(false);
+      };
+      useEffect(() => {
+        poll.current = setInterval(async () => {
+          try {
+            const j = await api.job(id); setS(j);
+            if (TERMINAL.has(j.status)) clearInterval(poll.current);
+          } catch (e) { }
+        }, 1800);
+        return () => clearInterval(poll.current);
+      }, [id]);
+      const switchCardLang = (l) => {
+        const v = cardVid.current; if (!v) return;
+        const t = v.currentTime; const playing = !v.paused;
+        v.src = api.videoUrl(id, l); v.load();
+        v.addEventListener('loadedmetadata', () => { v.currentTime = t; if (playing) v.play(); }, { once: true });
+        setCardLang(l);
+      };
+      const badge = html`<span class="jbadge">${style}</span>`;
+      return html`<div class="jcard">
+    ${badge}<div class="jp">${prompt}</div>
+    ${s.status === 'done' ? html`
+      ${s.has_hi ? html`<div style=${{ display: 'flex', gap: '6px', marginBottom: '8px' }}>
+        <button class=${'tab' + (cardLang === 'en' ? ' on' : '')} onClick=${() => switchCardLang('en')}
+                style=${{ padding: '5px 12px', fontSize: '12px', cursor: 'pointer' }}>🇬🇧 EN</button>
+        <button class=${'tab' + (cardLang === 'hi' ? ' on' : '')} onClick=${() => switchCardLang('hi')}
+                style=${{ padding: '5px 12px', fontSize: '12px', cursor: 'pointer' }}>🇮🇳 Hinglish</button>
+      </div>`: null}
+      <video ref=${cardVid} src=${api.videoUrl(id, s.has_hi ? cardLang : '')} controls playsinline></video>
+      <div style=${{ display: 'flex', gap: '6px', marginTop: '8px' }}>
+        <a class="mini-dl" style=${{ flex: 1 }} href=${api.videoUrl(id, s.has_hi ? cardLang : '')}>⬇ Download</a>
+        <button class="mini-dl" style=${{ flex: 1, background: 'var(--ink2)', color: 'var(--text)', boxShadow: 'none', border: '1px solid var(--line)', cursor: 'pointer' }} onClick=${() => openEditorOverlay(id)}>✂ Edit scenes</button>
+      </div>`
+          : (s.status === 'error' || s.status === 'interrupted' || s.status === 'cancelled') ? html`<div class="jstat"><span class="jerr">✗ ${s.error || s.status}</span></div>`
+            : html`<div class="jstat"><span>${s.phase || s.status}</span><span class="pct">${s.percent || 0}%</span></div>
+           <div class="bar"><div style=${{ width: (s.percent || 0) + '%' }}></div></div>
+           <button class="jcancel" disabled=${cancelling} onClick=${onCancel}
+                   style=${{ marginTop: '10px', padding: '6px 14px', fontSize: '12px', cursor: 'pointer', border: 'none', borderRadius: '6px', background: '#c0392b', color: '#fff', fontWeight: 600 }}>
+             ${cancelling ? 'Stopping…' : '✕ Stop generation'}</button>`}
+  </div>`;
+    }
+
+    const MAX_ROWS = 12;
+    function Batch({ styles, langs }) {
+      // Each row is its own video: a full paragraph prompt + its own style + language.
+      const [rows, setRows] = useState([{ prompt: '', style: 'educational', lang: 'indian_english', renderer: 'veo' }]);
+      const [jobs, setJobs] = useState([]); const [cap, setCap] = useState(null);
+      const capPoll = useRef(null);
+
+      useEffect(() => {
+        const tick = async () => { try { setCap(await api.stats()); } catch (e) { } };
+        tick(); capPoll.current = setInterval(tick, 2000);
+        api.jobs().then(list => { if (list && list.length) setJobs(list.map(j => ({ id: j.id, prompt: j.prompt, style: j.style }))); }).catch(() => { });
+        return () => clearInterval(capPoll.current);
+      }, []);
+
+      const setRow = (i, k, v) => setRows(rs => rs.map((r, idx) => idx === i ? { ...r, [k]: v } : r));
+      const addRow = () => setRows(rs => rs.length >= MAX_ROWS ? rs : [...rs, { prompt: '', style: rs[rs.length - 1].style, lang: rs[rs.length - 1].lang, renderer: rs[rs.length - 1].renderer }]);
+      const delRow = (i) => setRows(rs => rs.length === 1 ? rs : rs.filter((_, idx) => idx !== i));
+      const valid = rows.filter(r => r.prompt.trim());
+
+      const launch = useCallback(async () => {
+        const created = [];
+
+        for (const r of valid) {
+          try {
+            const { job_id } = await api.gen(
+              r.prompt.trim(),
+              r.style,
+              r.lang,
+              false,
+              '',
+              '',
+              '',
+              '',
+              '',
+              '',
+              r.renderer
+            );
+
+            created.push({
+              id: job_id,
+              prompt: r.prompt.trim(),
+              style: r.style
+            });
+          } catch (e) {
+            console.error('Batch generation failed:', e);
+          }
+        }
+
+        setJobs(j => [...created, ...j]);
+
+        setRows([{
+          prompt: '',
+          style: 'educational',
+          lang: 'indian_english',
+          renderer: 'veo'
+        }]);
+      }, [valid]);
+
+      return html`<div>
+    <div class="hero"><h2>Batch <span class="g">generate</span> — up to ${MAX_ROWS} videos.</h2>
+      <p>One card per video: paste the full prompt (paragraphs are fine) and choose its own style + language. They run in parallel up to the server's limit; the rest queue automatically.</p></div>
+    ${cap ? html`<div class="cap">
+      <span class="pill">Capacity</span><span class="sep">·</span>
+      <span class="run">▶ ${cap.running} running</span>
+      <span class="q">◷ ${cap.queued} queued</span>
+      <span class="dn">✓ ${cap.done} done</span>
+      <span class="sep">·</span><span style=${{ color: '#56546e' }}>max ${cap.max_concurrent} at a time${cap.smoke_test ? ' (SMOKE)' : ''}</span>
+    </div>`: null}
+
+    ${rows.map((r, i) => html`
+      <div class="card composer" key=${i}>
+        <div class="composer-head">
+          <span class="composer-num">Video ${i + 1}</span>
+          ${rows.length > 1 ? html`<button class="composer-del" onClick=${() => delRow(i)} title="remove">✕</button>` : null}
+        </div>
+        <textarea style=${{ minHeight: '110px' }} placeholder="Paste the full prompt for this video (a paragraph is fine)…"
+          value=${r.prompt} onInput=${e => setRow(i, 'prompt', e.target.value)}></textarea>
+        <div class="composer-controls">
+          <div class="ctrl">
+            <div class="ctrl-label">Style</div>
+            <select value=${r.style} onChange=${e => setRow(i, 'style', e.target.value)}>
+              ${styles.map(s => html`<option key=${s.key} value=${s.key}>${s.emoji} ${s.label}</option>`)}
+            </select>
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-label">Narration</div>
+            <select value=${r.lang} onChange=${e => setRow(i, 'lang', e.target.value)}>
+              ${langs.map(l => html`<option key=${l.key} value=${l.key}>${l.emoji} ${l.label}</option>`)}
+            </select>
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-label">Renderer</div>
+            <select
+              value=${r.renderer}
+              onChange=${e => setRow(i, 'renderer', e.target.value)}
+            >
+              <option value="veo">VEO</option>
+              <option value="minimax">MiniMax (our GPU)</option>
+              <option value="hyperframe">HyperFrame</option>
+              <option value="whiteboard">Whiteboard</option>
+            </select>
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-label">Video model</div>
+            <select value=${r.renderer} onChange=${e=>setRow(i,'renderer',e.target.value)}>
+              ${RENDERERS.map(o=>html`<option key=${o.key} value=${o.key}>${o.label}</option>`)}
+            </select>
+          </div>
+        </div>
+      </div>`)}
+
+    <div class="composer-actions">
+      <button class="add-row" disabled=${rows.length >= MAX_ROWS} onClick=${addRow}>＋ Add another video${rows.length >= MAX_ROWS ? ` (max ${MAX_ROWS})` : ''}</button>
+    </div>
+    <button class="gen" disabled=${!valid.length} onClick=${launch}>✦ Generate ${valid.length || ''} ${valid.length === 1 ? 'Video' : 'Videos'}</button>
+
+    ${jobs.length ? html`<div style=${{ marginTop: '28px' }}>
+      <div class="label">Jobs (${jobs.length})</div>
+      <div class="grid">${jobs.map(j => html`<${JobCard} key=${j.id} id=${j.id} prompt=${j.prompt} style=${j.style}/>`)}</div>
+    </div>`: null}
+  </div>`;
+    }
+
+    /* ───────────────── property walkthrough mode ───────────────── */
+    function Walkthrough() {
+      const [photosId, setPhotosId] = useState(''); const [thumbs, setThumbs] = useState([]); const [uploading, setUploading] = useState(false);
+      const [address, setAddress] = useState(''); const [price, setPrice] = useState(''); const [specs, setSpecs] = useState(''); const [agent, setAgent] = useState('');
+      const [view, setView] = useState('form'); const [job, setJob] = useState(null); const [err, setErr] = useState('');
+      const [prog, setProg] = useState({ phase: '', percent: 0, tail: '' }); const [track, setTrack] = useState('16');
+      const fileInp = useRef(null); const poll = useRef(null); const vid = useRef(null);
+      useEffect(() => () => clearInterval(poll.current), []);
+
+      const onPhotos = async (e) => {
+        const files = e.target.files; if (!files || !files.length) return;
+        setUploading(true); setErr('');
+        try {
+          const { photos_id } = await api.uploadPhotos(files);
+          setPhotosId(photos_id); setThumbs([...files].slice(0, 12).map(f => URL.createObjectURL(f)));
+        } catch (e) { setErr(e.message); } finally { setUploading(false); }
+      };
+      const start = async () => {
+        if (!photosId) return; setView('progress'); setErr(''); setProg({ phase: 'starting', percent: 3, tail: '' });
+        try {
+          const { job_id } = await api.walkthrough({ photos_id: photosId, address, price, specs, agent });
+          setJob(job_id);
+          poll.current = setInterval(async () => {
+            const s = await api.job(job_id);
+            if (s.status === 'running' || s.status === 'queued') setProg(s);
+            else if (s.status === 'done') { clearInterval(poll.current); setView('done'); }
+            else if (s.status === 'error') { clearInterval(poll.current); setErr(s.error || 'failed'); setView('error'); }
+          }, 2000);
+        } catch (e) { setErr(e.message); setView('error'); }
+      };
+      const reset = () => { clearInterval(poll.current); setView('form'); setJob(null); setPhotosId(''); setThumbs([]); setErr(''); };
+      const swap = (t) => { const v = vid.current; if (!v) return; const c = v.currentTime, p = !v.paused; v.src = api.videoUrl(job, t === '9' ? 'hi' : ''); v.load(); v.addEventListener('loadedmetadata', () => { v.currentTime = c; if (p) v.play(); }, { once: true }); setTrack(t); };
+
+      if (view === 'form') return html`<div>
+    <div class="hero"><h2>Turn listing photos into a <span class="g">cinematic walkthrough</span>.</h2>
+      <p>Upload a property's photos — we detect each room, animate it with a matched camera move, and stitch one premium tour (16:9 + a 9:16 social cut). No videographer, no 3D scan.</p></div>
+    <div class="card">
+      <div class="label">Listing photos</div>
+      <input ref=${fileInp} type="file" accept="image/*" multiple style=${{ display: 'none' }} onChange=${onPhotos}/>
+      <div class=${'drop' + (photosId ? ' has' : '')} onClick=${() => !uploading && fileInp.current && fileInp.current.click()}>
+        ${uploading ? html`<div class="t"><span class="spin"></span>Uploading…</div>`
+          : photosId ? html`
+            <div class="t">✓ ${thumbs.length} photos ready — click to replace</div>
+            <div class="thumbs">${thumbs.map((s, i) => html`<img key=${i} src=${s}/>`)}</div>`
+            : html`<div class="big">🏡</div><div class="t">Upload the listing photos (up to 30)</div>
+                 <div class="s">Exterior, living, kitchen, bedrooms, backyard — any order; we sort them into a tour</div>`}
+      </div>
+      <div class="composer-controls" style=${{ marginTop: '16px' }}>
+        <div class="ctrl"><div class="ctrl-label">Address</div><input class="authin" value=${address} onInput=${e => setAddress(e.target.value)} placeholder="142 Maple Grove Dr, Montclair NJ"/></div>
+        <div class="ctrl"><div class="ctrl-label">Price</div><input class="authin" value=${price} onInput=${e => setPrice(e.target.value)} placeholder="$1,250,000"/></div>
+      </div>
+      <div class="composer-controls" style=${{ marginTop: '12px' }}>
+        <div class="ctrl"><div class="ctrl-label">Specs</div><input class="authin" value=${specs} onInput=${e => setSpecs(e.target.value)} placeholder="4 Bed · 3 Bath · 2,850 sqft"/></div>
+        <div class="ctrl"><div class="ctrl-label">Agent</div><input class="authin" value=${agent} onInput=${e => setAgent(e.target.value)} placeholder="Sarah Chen · Keller Williams"/></div>
+      </div>
+      ${err ? html`<div class="errbox" style=${{ marginTop: '16px' }}>${err}</div>` : null}
+      <button class="gen" disabled=${!photosId || uploading} onClick=${start}>✦ Generate Walkthrough</button>
+    </div></div>`;
+      if (view === 'progress') return html`<div>
+    <div class="hero"><h2>Building the walkthrough…</h2><p>${address || 'Your property tour'}</p></div>
+    <div class="card">
+      <div class="prog-head"><div class="prog-phase"><span class="spin"></span>${prog.phase || 'rendering'}</div><div class="prog-pct">${prog.percent || 0}%</div></div>
+      <div class="bar"><div style=${{ width: (prog.percent || 0) + '%' }}></div></div>
+      <div class="meta">Detecting rooms → animating each with a matched camera move → stitching. A few minutes per property.</div>
+      ${prog.tail ? html`<div class="term">${prog.tail}</div>` : null}
+    </div></div>`;
+      if (view === 'done') return html`<div>
+    <div class="hero"><h2>🏡 Your walkthrough is ready</h2><p>${address || 'Property tour'}</p></div>
+    <div class="card">
+      <div style=${{ display: 'flex', gap: '8px', marginBottom: '12px' }}>
+        <button class=${'chip' + (track === '16' ? ' on' : '')} onClick=${() => swap('16')}>🖥️ 16:9 Master</button>
+        <button class=${'chip' + (track === '9' ? ' on' : '')} onClick=${() => swap('9')}>📱 9:16 Social</button>
+      </div>
+      <video ref=${vid} src=${api.videoUrl(job, '')} controls autoplay playsinline></video>
+      <div class="row">
+        <a class="btn-2 btn-dl" href=${api.videoUrl(job, track === '9' ? 'hi' : '')}>⬇ Download ${track === '9' ? '9:16' : '16:9'}</a>
+        <div class="btn-2 btn-again" onClick=${reset}>↻ New walkthrough</div>
+      </div>
+    </div></div>`;
+      return html`<div><div class="hero"><h2>Something went wrong</h2></div>
+    <div class="card"><div class="errbox">${err}</div>
+      <div class="row"><div class="btn-2 btn-again" onClick=${reset}>← Try again</div></div></div></div>`;
+    }
+
+    /* ───────────────── auth screen ───────────────── */
+    function Auth({ onAuth }) {
+      const [mode, setMode] = useState('login');   // 'login' | 'signup'
+      const [email, setEmail] = useState(''); const [pw, setPw] = useState(''); const [code, setCode] = useState('');
+      const [err, setErr] = useState(''); const [busy, setBusy] = useState(false);
+      const submit = async () => {
+        setErr(''); setBusy(true);
+        try {
+          const res = mode === 'login' ? await api.login(email.trim(), pw)
+            : await api.register(email.trim(), pw, code.trim());
+          setToken(res.token); onAuth(res.user);
+        } catch (e) { setErr(e.message); } finally { setBusy(false); }
+      };
+      return html`<div class="wrap" style=${{ maxWidth: '440px' }}>
+    <div class="brand" style=${{ justifyContent: 'center', marginTop: '40px' }}>
+      <div class="logo">🎬</div><div><h1>Dextora Creator</h1>
+      <div class="tag">Sign in to generate</div></div></div>
+    <div class="card" style=${{ marginTop: '26px' }}>
+      <div class="tabs" style=${{ width: '100%', margin: '0 0 20px' }}>
+        <button class=${'tab' + (mode === 'login' ? ' on' : '')} style=${{ flex: 1 }} onClick=${() => { setMode('login'); setErr('') }}>Log in</button>
+        <button class=${'tab' + (mode === 'signup' ? ' on' : '')} style=${{ flex: 1 }} onClick=${() => { setMode('signup'); setErr('') }}>Sign up</button>
+      </div>
+      <div class="label">Email</div>
+      <input class="authin" type="email" value=${email} onInput=${e => setEmail(e.target.value)} placeholder="you@dextora.ai"/>
+      <div class="label" style=${{ marginTop: '14px' }}>Password</div>
+      <input class="authin" type="password" value=${pw} onInput=${e => setPw(e.target.value)} placeholder="••••••••"
+        onKeyDown=${e => e.key === 'Enter' && mode === 'login' && submit()}/>
+      ${mode === 'signup' ? html`
+        <div class="label" style=${{ marginTop: '14px' }}>Invite code</div>
+        <input class="authin" value=${code} onInput=${e => setCode(e.target.value)} placeholder="team invite code"/>` : null}
+      ${err ? html`<div class="errbox" style=${{ marginTop: '16px' }}>${err}</div>` : null}
+      <button class="gen" disabled=${busy || !email || !pw || (mode === 'signup' && !code)} onClick=${submit}>
+        ${busy ? '…' : (mode === 'login' ? 'Log in' : 'Create account')}</button>
+    </div>
+  </div>`;
+    }
+
+    /* ───────────────── studio (authed) ───────────────── */
+    function Studio({ user, onLogout }) {
+      const [styles, setStyles] = useState([]); const [langs, setLangs] = useState([]); const [mode, setMode] = useState('single');
+      useEffect(() => {
+        api.styles().then(setStyles).catch(() => { });
+        api.langs().then(setLangs).catch(() => { });
+      }, []);
+      const ready = styles.length && langs.length;
+      return html`<div class="wrap">
+    <div style=${{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div class="brand"><div class="logo">🎬</div><div>
+        <h1>Dextora Creator</h1><div class="tag">Cinematic AI video · Powered by Dextora Engine</div></div></div>
+      <div style=${{ textAlign: 'right', fontSize: '12.5px', color: 'var(--muted)' }}>
+        ${user.email}${user.role === 'admin' ? ' · admin' : ''}<br/>
+        <span style=${{ color: 'var(--accent3)', cursor: 'pointer' }} onClick=${onLogout}>Log out</span>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class=${'tab' + (mode === 'single' ? ' on' : '')} onClick=${() => setMode('single')}>Single</button>
+      <button class=${'tab' + (mode === 'batch' ? ' on' : '')} onClick=${() => setMode('batch')}>Batch</button>
+      <button class=${'tab' + (mode === 'property' ? ' on' : '')} onClick=${() => setMode('property')}>🏡 Property</button>
+    </div>
+    ${mode === 'property' ? html`<${Walkthrough}/>`
+          : ready ? (mode === 'single' ? html`<${Single} styles=${styles} langs=${langs}/>` : html`<${Batch} styles=${styles} langs=${langs}/>`)
+            : html`<div class="card">Loading…</div>`}
+  </div>`;
+    }
+
+    /* ───────────────── app shell (auth gate) ───────────────── */
+    function App() {
+      const [user, setUser] = useState(null);
+      const [checking, setChecking] = useState(!!TOKEN);
+      useEffect(() => {
+        if (!TOKEN) { setChecking(false); return; }
+        api.me().then(setUser).catch(() => { setToken(''); }).finally(() => setChecking(false));
+      }, []);
+      const logout = () => { setToken(''); setUser(null); };
+      if (checking) return html`<div class="wrap"><div class="card" style=${{ marginTop: '60px', textAlign: 'center' }}>Loading…</div></div>`;
+      if (!user) return html`<${Auth} onAuth=${setUser}/>`;
+      return html`<${Studio} user=${user} onLogout=${logout}/>`;
+    }
+    createRoot(document.getElementById('root')).render(html`<${App}/>`);
+  </script>
+</body>
+
+</html>

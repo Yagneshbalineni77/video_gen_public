@@ -1,0 +1,84 @@
+[
+ {
+  "name": "bad_russia_map",
+  "file": "bad_russia_map.jpg",
+  "narration": "The revolt spread rapidly across Northern India, reaching key centers like Kanpur and Lucknow.",
+  "concept": "The rebellion quickly spread to major northern cities like Kanpur and Lucknow.",
+  "expect": "bad"
+ },
+ {
+  "name": "bad_empty_boxes",
+  "file": "bad_empty_boxes.jpg",
+  "narration": "The British Crown took direct control, appointing a Viceroy to govern the Indian subcontinent.",
+  "concept": "Direct rule by the British Crown was established over India.",
+  "expect": "bad"
+ },
+ {
+  "name": "bad_flasks_on_climate_map",
+  "file": "bad_flasks_on_climate_map.jpg",
+  "narration": "Remember: El Niño pulls rain east, La Niña and positive IOD push rain west.",
+  "concept": "Summary: El Niño shifts rain east, La Niña/Positive IOD shift rain west.",
+  "expect": "bad"
+ },
+ {
+  "name": "bad_scope_rail_1857_rifle",
+  "file": "bad_scope_rail_1857_rifle.jpg",
+  "narration": "The flashpoint? New Enfield rifles required sepoys to bite cartridges rumored to contain animal fat.",
+  "concept": "The introduction of greased cartridges violated the religious sentiments of sepoys.",
+  "expect": "bad"
+ },
+ {
+  "name": "bad_us_capitol_for_parliament",
+  "file": "bad_us_capitol_for_parliament.jpg",
+  "narration": "Initially, in the Shankari Prasad case, the Supreme Court ruled Parliament can amend anything.",
+  "concept": "Shankari Prasad case upheld absolute amending power.",
+  "expect": "bad"
+ },
+ {
+  "name": "bad_tahiti_label_on_south_america",
+  "file": "bad_tahiti_label_on_south_america.jpg",
+  "narration": "This atmospheric pressure seesaw across the Pacific is called the Southern Oscillation.",
+  "concept": "The Southern Oscillation is the atmospheric pressure seesaw across the Pacific.",
+  "expect": "bad"
+ },
+ {
+  "name": "good_india_doctrine_of_lapse_map",
+  "file": "good_india_doctrine_of_lapse_map.jpg",
+  "narration": "Politically, Dalhousie's Doctrine of Lapse annexed kingdoms lacking natural heirs, outraging local rulers.",
+  "concept": "The Doctrine of Lapse was a major political cause of the revolt.",
+  "expect": "good"
+ },
+ {
+  "name": "good_trade_winds",
+  "file": "good_trade_winds.jpg",
+  "narration": "Normally, strong trade winds blow west, piling warm surface water near Indonesia.",
+  "concept": "Normal Walker circulation pushes warm water to the western Pacific.",
+  "expect": "good"
+ },
+ {
+  "name": "good_la_nina",
+  "file": "good_la_nina.jpg",
+  "narration": "La Niña is the extreme opposite. Supercharged winds push even more warm water west.",
+  "concept": "La Niña intensifies normal conditions with stronger trade winds.",
+  "expect": "good"
+ },
+ {
+  "name": "good_basic_structure_pillars",
+  "file": "good_basic_structure_pillars.jpg",
+  "narration": "For UPSC, remember the exact chronological sequence: Shankari Prasad, Golaknath, Kesavananda, and Minerva Mills.",
+  "concept": "Chronological sequence of major constitutional amendment cases.",
+  "expect": "good"
+ },
+ {
+  "name": "narration_good",
+  "file": "narration_good.wav",
+  "narration": "Economically, ruinous land taxes and the destruction of traditional Indian handicrafts left millions starving.",
+  "expect": "good"
+ },
+ {
+  "name": "narration_stale_other_script",
+  "file": "narration_stale_other_script.wav",
+  "narration": "Economically, ruinous land taxes and the destruction of traditional Indian handicrafts left millions starving.",
+  "expect": "bad"
+ }
+]

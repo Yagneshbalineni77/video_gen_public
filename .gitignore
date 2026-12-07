@@ -1,0 +1,38 @@
+.env
+.env.example
+credentials/
+output/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+assets/bgm/
+config/brand_guidelines.pdf
+
+# Claude Code local settings
+.claude/
+docker-compose.yml
+
+# Local review artifacts (sample renders / comparison media) — not product code
+avatar_test_samples/
+caption_upgrade_samples/
+prompt_upgrade_samples/
+demo_output/
+py2opsin_temp_input.txt
+samples/
+
+# local .env backups (hold API keys)
+.env.bak*
+
+# motion benchmark outputs (made on the GPU box)
+bench_runs/
+
+# never publish
+1857.mp4
+raw footage and edited footage/
+token.txt
+.claude/settings.local.json
